@@ -1,6 +1,6 @@
-import {bindCardInspector} from './game-card-inspect.js?v=119';
+import {bindCardInspector} from './game-card-inspect.js?v=120';
 import {tr,onLanguageChange} from './site-language.js';
-import {localizedProject} from './project-language.js';
+import {localizedProject} from './project-language.js?v=121';
 import {createPackMotion,bindPackHover} from './game-pack-motion.js?v=118';
 
 export function bindPackScrollOpen({trigger,open,isOpen,canScrollOpen}){
@@ -153,7 +153,7 @@ export function createGamePack({trigger,stage,dialog,clips,onDetailChange=()=>{}
   }
   function showDetail(index,origin=null){
     if(!origin&&phase!=='cards')return;
-    if(!origin&&inspector&&clips[index]?.url&&!clips[index].src){inspector.open(index,true);return;}
+    if(!origin&&inspector&&clips[index]&&!clips[index].src){inspector.open(index,true);return;}
     openDetail(clips[index],origin,index);
   }
   function showTowerProject(project,origin){
@@ -285,7 +285,7 @@ export function createGamePack({trigger,stage,dialog,clips,onDetailChange=()=>{}
   doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&phase==='opening')motion?.finish();});
   const scrollOpening=doc.defaultView?.requestAnimationFrame?bindPackScrollOpen({trigger,open,isOpen:()=>phase!=='closed'||dialog.open,canScrollOpen}):null;
   function language(){
-    trigger.setAttribute('aria-label',t('Open group projects pack of nine cards','打开装有九张卡牌的团队项目卡包'));
+    trigger.setAttribute('aria-label',t('Open group projects pack of eight cards','打开装有八张卡牌的团队项目卡包'));
     deck.setAttribute('aria-label',t('Game cards','游戏卡牌'));closePack.textContent=t('Close pack','收起卡包');
     if(hint)hint.textContent=t('Choose a face-up card to explore.','选择一张正面朝上的卡牌查看项目。');
     for(const i of revealed){

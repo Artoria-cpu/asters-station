@@ -1,6 +1,6 @@
 import {gsap} from './vendor/gsap/index.js';
 import {isChinese,onLanguageChange,tr} from './site-language.js';
-import {packPrint} from './games-language.js';
+import {packPrint} from './games-language.js?v=121';
 import {paperRow} from './scroll-scene.js?v=92';
 
 // These coordinates stay inside the existing scene panels, so bending and scrolling

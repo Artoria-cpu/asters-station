@@ -17,11 +17,11 @@ export function packPrint(section){
   const doc=section.ownerDocument;
   gameLabels(section,[
     ['.section-head .eyebrow','group projects','团队项目'],
-    ['.pack-intro-note','Nine cards. One pack.','九张卡牌，一个卡包。'],
+    ['.pack-intro-note','Eight cards. One pack.','八张卡牌，一个卡包。'],
     ['.pack-open-note','Scroll down or click to tear it open.','向下滚动或点击，撕开卡包。'],
     ['.pack-series','PLAYER FIRST · VOL. 01','玩家至上 · 第一辑'],
     ['.pack-tear-mark','TEAR HERE','从这里撕开'],
-    ['.pack-count','9 CARDS. MADE TO PLAY.','九张卡牌，为玩而作。'],
+    ['.pack-count','8 CARDS. MADE TO PLAY.','八张卡牌，为玩而作。'],
     ['.pack-instruction','Scroll or click to tear open','滚动或点击撕开'],
     ['#games-title','GAMES','游戏作品','aria-label']
   ]);

@@ -26,8 +26,8 @@ addEventListener('click',event=>{
   earlyPress=false;
 },true);
 </script>
-<script type="module" src="./tower-hud.js?v=15"></script><script type="module" src="./app.js?v=139"></script><script type="module" src="./assets/motion/motion.js"></script><script type="module" src="./assets/moments/moments.js"></script><script type="module" src="./about-takeover.js?v=123"></script>
-<link rel="stylesheet" href="./game-card-inspect.css?v=117"><link rel="stylesheet" href="./cards.css?v=4"><link rel="stylesheet" href="./navigation-language.css?v=118">
+<script type="module" src="./play-log.js?v=1"></script><script type="module" src="./tower-hud.js?v=15"></script><script type="module" src="./app.js?v=141"></script><script type="module" src="./assets/motion/motion.js"></script><script type="module" src="./assets/moments/moments.js"></script><script type="module" src="./about-takeover.js?v=123"></script>
+<link rel="stylesheet" href="./game-card-inspect.css?v=117"><link rel="stylesheet" href="./play-log.css?v=1"><link rel="stylesheet" href="./cards.css?v=6"><link rel="stylesheet" href="./navigation-language.css?v=118">
 </head>
 <body>
 <button class="lens-debug-toggle" popovertarget="lens-debug-panel" aria-controls="lens-debug-panel" data-zh="镜头调试 · 临时">Lens debug · Temporary</button>
@@ -88,15 +88,15 @@ addEventListener('click',event=>{
       <button class="tower-continue" type="button" data-tower-continue>Next section</button>
     </div>
   </div>
-  <div class="section-head scene-panel"><div class="standing"><h3 class="eyebrow">group projects</h3></div><p class="section-note"><span class="pack-intro-note">Nine cards. One pack.</span><span class="pack-open-note">Scroll down or click to tear it open.</span></p></div>
+  <div class="section-head scene-panel"><div class="standing"><h3 class="eyebrow">group projects</h3></div><p class="section-note"><span class="pack-intro-note">Eight cards. One pack.</span><span class="pack-open-note">Scroll down or click to tear it open.</span></p></div>
   <div id="game-pack-stage" class="pack-stage scene-panel" data-pack-state="closed">
     <div class="pack-scene-content"><span class="pack-ground-shadow" aria-hidden="true"></span>
-    <button id="open-pack" class="card-pack" type="button" aria-label="Open group projects pack of nine cards">
+    <button id="open-pack" class="card-pack" type="button" aria-label="Open group projects pack of eight cards">
       <span class="pack-shell" aria-hidden="true">
         <span class="pack-back"></span>
         <span class="pack-mouth"></span><span class="pack-card-stack"></span>
         <span class="pack-tear"><span class="pack-tear-print"><span>ASTER’S STATION</span><span class="pack-tear-mark">TEAR HERE</span></span><span class="pack-tear-fold"></span><span class="pack-tear-back"></span></span>
-        <span class="pack-body"><i class="pack-foil-spill" aria-hidden="true"></i><span class="pack-series">PLAYER FIRST · VOL. 01</span><span class="pack-emblem"><svg viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="71" cy="42" rx="66" ry="31"/><ellipse cx="71" cy="42" rx="43" ry="31"/><ellipse cx="71" cy="42" rx="17" ry="31"/><path d="M5 42h132M71 11v62M148 42h44M174 24v36"/><circle cx="174" cy="42" r="7"/></svg></span><span class="pack-title">group<br>projects</span><span class="pack-count">9 CARDS. MADE TO PLAY.</span><span class="pack-instruction">Scroll or click to tear open</span><span class="pack-footer">ASTER’S STATION</span></span>
+        <span class="pack-body"><i class="pack-foil-spill" aria-hidden="true"></i><span class="pack-series">PLAYER FIRST · VOL. 01</span><span class="pack-emblem"><svg viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="71" cy="42" rx="66" ry="31"/><ellipse cx="71" cy="42" rx="43" ry="31"/><ellipse cx="71" cy="42" rx="17" ry="31"/><path d="M5 42h132M71 11v62M148 42h44M174 24v36"/><circle cx="174" cy="42" r="7"/></svg></span><span class="pack-title">group<br>projects</span><span class="pack-count">8 CARDS. MADE TO PLAY.</span><span class="pack-instruction">Scroll or click to tear open</span><span class="pack-footer">ASTER’S STATION</span></span>
         <span class="pack-lip"></span>
       </span>
     </button>
@@ -247,7 +247,8 @@ addEventListener('click',event=>{
     </ol>
   </div>
 </div><div class="scene-hold rt-hold" aria-hidden="true"></div></section>
-<section class="contact section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-wrap"><div class="contact-content scene-panel"><div class="standing"><h2 id="contact-title" data-type-reveal>Let’s talk games<span class="heading-dot">.</span></h2><p class="contact-note">About a project, an idea, or working together.</p></div><div class="contact-list standing" aria-label="Contact details"><div><span>EMAIL</span><span>Email coming soon</span><b>↗</b></div><div><span>ITCH.IO</span><a href="https://zwang65.itch.io/">Artoria on itch.io</a><b>↗</b></div><div><span>GITHUB</span><span>Profile coming soon</span><b>↗</b></div></div></div><footer class="closing scene-panel"><span>Aster’s Station</span><a href="#top">Back to screen ↑</a><span>Games & development notes</span></footer><div class="credits scene-panel" aria-labelledby="credits-title"><div class="standing"><h3 id="credits-title">Acknowledgements</h3><p>"Nostalgia Loop 2 (Beneath the Stars)" by Dylan Kelk/SilverIllusionist (Freesound).</p><p><a href="https://sketchfab.com/3d-models/nixie-tube-draft-d56c63d365f6429780f92acc5d45bc20">Nixie Tube draft</a> by <a href="https://sketchfab.com/panmax">Pan Max</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted as a five-tube video counter.</p></div></div></div></section>
+<section class="playlog section" id="playlog" aria-labelledby="playlog-title"><div class="wrap pl-wrap"><div class="pl-sheet scene-panel" data-playlog></div></div></section>
+<section class="contact section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-wrap"><div class="contact-content scene-panel"><div class="standing"><h2 id="contact-title" data-type-reveal>Let’s talk games<span class="heading-dot">.</span></h2><p class="contact-note">About a project, an idea, or working together.</p></div><div class="contact-list standing" aria-label="Contact details"><div><span>EMAIL</span><a href="mailto:toriaar02@gmail.com">toriaar02@gmail.com</a><b>↗</b></div><div><span>ITCH.IO</span><a href="https://zwang65.itch.io/">Artoria on itch.io</a><b>↗</b></div><div><span>GITHUB</span><a href="https://github.com/Artoria-cpu">Artoria-cpu on GitHub</a><b>↗</b></div></div></div><footer class="closing scene-panel"><span>Aster’s Station</span><a href="#top">Back to screen ↑</a><span>Games & development notes</span></footer><div class="credits scene-panel" aria-labelledby="credits-title"><div class="standing"><h3 id="credits-title">Acknowledgements</h3><p>"Nostalgia Loop 2 (Beneath the Stars)" by Dylan Kelk/SilverIllusionist (Freesound).</p><p><a href="https://sketchfab.com/3d-models/nixie-tube-draft-d56c63d365f6429780f92acc5d45bc20">Nixie Tube draft</a> by <a href="https://sketchfab.com/panmax">Pan Max</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted as a five-tube video counter.</p></div></div></div></section>
 </div></div></main>
 <dialog id="work-dialog" class="pack-focus" aria-labelledby="card-detail-title">
   <div class="card-inspect">

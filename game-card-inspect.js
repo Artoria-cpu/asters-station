@@ -1,7 +1,7 @@
 import {gsap} from './vendor/gsap/index.js';
 import {tr} from './site-language.js';
-import {localizedProject} from './project-language.js';
-import {gameLabels} from './games-language.js';
+import {localizedProject} from './project-language.js?v=121';
+import {gameLabels} from './games-language.js?v=121';
 
 export function bindCardInspector({dialog,deck,cards,clips,reduce,onDetailChange,canInspect,restoreFocus}){
   const root=dialog.querySelector('.card-inspect');
@@ -34,13 +34,14 @@ export function bindCardInspector({dialog,deck,cards,clips,reduce,onDetailChange
     back.querySelector('.inspect-description').replaceChildren(...project.description.map(text=>node('p',text)));
     const facts=back.querySelector('.inspect-facts');
     facts.replaceChildren();
-    for(const [label,text] of [[t('Game jam','创作活动'),project.jam],[t('My role','我的分工'),project.role],[t('Controls','操作方式'),project.controls]]){
+    for(const [label,text] of [[t('Course','课程'),project.course],[t('Game jam','创作活动'),project.jam],[t('My role','我的分工'),project.role],[t('Controls','操作方式'),project.controls]]){
       if(text)facts.append(node('dt',label),node('dd',text));
     }
     const notes=back.querySelector('.inspect-notes');
     notes.hidden=!project.notes?.length;
     notes.querySelector('div').replaceChildren(...(project.notes??[]).map(text=>node('p',text)));
-    back.querySelector('.inspect-link').href=project.url;
+    const link=back.querySelector('.inspect-link');link.hidden=!project.url;
+    if(project.url)link.href=project.url;else link.removeAttribute('href');
   }
   function language(){
     gameLabels(back,[
@@ -78,7 +79,7 @@ export function bindCardInspector({dialog,deck,cards,clips,reduce,onDetailChange
   }
   function open(index,pinned=false){
     clearTimers();
-    if(!canInspect()||!clips[index]?.url||clips[index].src||(!pinned&&suppressed===index))return;
+    if(!canInspect()||!clips[index]||clips[index].src||(!pinned&&suppressed===index))return;
     if(active?.index===index){
       if(active.closing){active.closing=false;active.timeline?.timeScale(1).play();}
       if(pinned)pin(active);return;
@@ -112,7 +113,7 @@ export function bindCardInspector({dialog,deck,cards,clips,reduce,onDetailChange
     if(!leave)leave=view.setTimeout(()=>{leave=0;if(active&&!active.pinned)close();},240);
   }
   cards.forEach((card,index)=>{
-    if(!clips[index]?.url||clips[index].src)return;
+    if(!clips[index]||clips[index].src)return;
     card.setAttribute('aria-haspopup','dialog');card.setAttribute('aria-expanded','false');
     card.addEventListener('pointerenter',event=>{
       if(event.pointerType!=='mouse'||!fine.matches||active?.pinned||suppressed===index)return;
