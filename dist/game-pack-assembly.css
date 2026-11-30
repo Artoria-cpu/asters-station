@@ -1,0 +1,37 @@
+.assembly-text-owner{position:relative}
+.pack-section .wrap{padding-top:clamp(320px,calc(85px + 28vw),586px)}
+.assembly-air-space{position:absolute;inset-inline:0;height:230px;pointer-events:none;z-index:92;mix-blend-mode:difference;color:#fffbe9}
+.assembly-air-near{z-index:94}
+.assembly-air-copy{position:absolute;top:0;width:43%;margin:0;color:inherit;font:620 clamp(57px,6.6vw,128px)/.99 Syne,Arial,sans-serif;letter-spacing:-.043em;text-wrap:balance;pointer-events:none}
+.assembly-air-left{left:0;transform-origin:0 50%}.assembly-air-right{right:0;top:clamp(36px,4.2vw,72px);text-align:right;transform-origin:100% 50%}
+.assembly-air-glyph{border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.assembly-air-caret{position:absolute;left:0;top:0;width:2px;height:.85em;margin-top:-.8em;background:#34765b;pointer-events:none;opacity:0;transform-origin:0 0}
+.assembly-air-copy:not([data-typed]) .assembly-air-glyph{visibility:hidden}
+[data-assembly="waiting"] #open-pack>.pack-shell,[data-assembly="intro"] #open-pack>.pack-shell,[data-assembly="typed"] #open-pack>.pack-shell,[data-assembly="waiting"] .pack-ground-shadow,[data-assembly="intro"] .pack-ground-shadow,[data-assembly="typed"] .pack-ground-shadow{visibility:hidden}
+.assembly-word{white-space:nowrap}
+.assembly-air-copy .assembly-word{display:inline-block;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.assembly-air-copy .assembly-word{transform:none!important;color:#20251f!important}}
+.assembly-glyph{visibility:hidden}
+.assembly-selection{position:absolute;inset:-5px -7px;border:1px solid #3968bf90;pointer-events:none;z-index:4;transform-origin:0 0}
+.assembly-selection i{position:absolute;width:5px;height:5px;background:#e8edf0;border:1px solid #3968bf;left:-3px;top:-3px}
+.assembly-selection i:nth-child(2){left:auto;right:-3px}.assembly-selection i:nth-child(3){top:auto;bottom:-3px}.assembly-selection i:nth-child(4){left:auto;top:auto;right:-3px;bottom:-3px}
+.assembly-cursor{position:absolute;left:0;top:0;display:block;width:23px;height:29px;z-index:30;pointer-events:none;transform-origin:2px 2px;will-change:transform,opacity;font-size:0}
+.assembly-cursor svg{display:block;width:23px;height:29px;overflow:visible;filter:drop-shadow(0 2px 1px #18253635)}
+.assembly-cursor path{fill:var(--assembly-color);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
+.assembly-cursor-label{position:absolute;left:16px;top:24px;white-space:nowrap;padding:4px 5px 3px;border:1px solid #ffffff70;border-radius:3px;background:var(--assembly-color);color:#fff;font:600 9px/1.1 Barlow,Arial,sans-serif;letter-spacing:.06em;box-shadow:0 2px 3px #17253618}
+.assembly-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:5;transform:translateZ(16px)}
+.assembly-outline path{fill:none;stroke:#7f55ab;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+[data-assembly="intro"] .card-pack,[data-assembly="building"] .card-pack{cursor:progress}
+@media(max-width:760px){
+  .pack-section .wrap{padding-top:clamp(284px,calc(145px + 26vw),342px)}
+  .assembly-air-space{height:260px;inset-inline:0}
+  .assembly-air-copy{font-size:clamp(27px,7.95vw,55px);line-height:1.03}
+  .assembly-air-right{top:36px}
+}
+@media(max-width:600px){.assembly-cursor-label{font-size:8px;padding:3px 4px}.assembly-cursor,.assembly-cursor svg{width:21px;height:27px}}
+@media(prefers-reduced-motion:reduce){.assembly-cursor,.assembly-selection,.assembly-outline,.assembly-air-caret{display:none}.assembly-glyph,.assembly-air-glyph,[data-assembly] #open-pack>.pack-shell,[data-assembly] .pack-ground-shadow{visibility:visible!important}.assembly-air-space{top:90px!important;transform:none!important;mix-blend-mode:normal;color:#243d34}.assembly-air-copy{transform:none}}
+
+.pack-section:is([data-assembly=waiting],[data-assembly=intro],[data-assembly=typed]) .section-head{visibility:hidden}
+.pack-section[data-assembly]:not([data-assembly=ready]) #open-pack{pointer-events:none}
+:lang(zh) .assembly-air-copy{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-weight:800;font-size:clamp(34px,5.7vw,104px);letter-spacing:-.035em;line-height:1.08}
+@media(max-width:760px){:lang(zh) .assembly-air-copy{font-size:clamp(22px,6vw,42px)}}

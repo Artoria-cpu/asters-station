@@ -1,0 +1,51 @@
+.scroll-camera {
+  --games-impact-size: clamp(80px, 11.9vw, 274px);
+  --games-ink-center: 46svh;
+}
+.games-heading, .games-impact-word {
+  font: 780 var(--games-impact-size)/.94 Syne, Arial, sans-serif;
+  letter-spacing: -.055em;
+  color: #173c33;
+}
+.games-heading.scene-panel {
+  position: absolute;
+  inset: calc(var(--games-ink-center) - var(--games-impact-size) * 1.8) 0 auto;
+  height: calc(var(--games-impact-size) * 3.6);
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  pointer-events: none;
+}
+.games-heading[data-enhanced] > span:first-child {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The transparent word supplies the real font metrics and the moving paper pose. */
+.games-impact-word { position:relative;display:flex;width:max-content;opacity:0 }
+.games-impact-slot { --flight:0;position:relative;visibility:hidden }
+.games-impact-glyph { display:block;position:relative;transform-origin:50% 58% }
+.games-ink-baseline { display:inline-block;position:relative;width:0;height:0;vertical-align:baseline }
+.games-ink-baseline i { position:absolute;width:0;height:0 }
+.games-impact-art { position:absolute;inset:0;width:100%;height:100svh;z-index:1;display:none;overflow:hidden;pointer-events:none }
+@media (prefers-reduced-motion:reduce) {
+  .games-heading[data-enhanced] > span:first-child { position:static;width:auto;height:auto;overflow:visible;clip-path:none }
+  .games-impact-word,.games-impact-art { display:none!important }
+}
+.pack-section .wrap {
+  position: relative;
+  padding-top: calc(var(--games-ink-center) + var(--games-impact-size) * 1.6 + 24px);
+}
+.pack-intro-note, .pack-open-note { display: block; width: max-content; max-width: 100% }
+@media (max-width: 760px) {
+  .scroll-camera {
+    --games-impact-size: clamp(46px, 15.2vw, 110px);
+  }
+  .pack-section .wrap { padding-top: calc(var(--games-ink-center) + var(--games-impact-size) * 1.6 + 10svh) }
+}
+
+/* Keep the opened cards on screen before the five-chapter About sequence enters. */
+@media (prefers-reduced-motion:no-preference) { .section.pack-section { min-height:174svh } }

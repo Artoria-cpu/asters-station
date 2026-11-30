@@ -1,0 +1,17 @@
+.language-switch{display:inline-flex;align-items:center;gap:.55em;font:500 14px/1.15 Arial,sans-serif;color:#c3cad8}
+.language-switch button{position:relative;min-height:36px;padding:5px 0;font:inherit;letter-spacing:0;color:inherit;border:0;background:transparent;cursor:pointer}
+.language-switch>span{opacity:.55}
+.language-switch button[aria-pressed=true]{font-weight:700}
+.language-switch button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 5px;height:1px;background:currentColor}
+.language-switch button:focus-visible,.nav__links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.page-on-light .language-switch{color:var(--page-ink)}
+html:lang(zh) :is(.screen-start-copy,.screen-about h2,.screen-explore-prompt){font-family:Syne,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}
+@media(max-width:760px){
+  .site-header{padding-inline:clamp(6px,2.4vw,18px)}
+  .header-actions{gap:clamp(9px,2.8vw,20px)}
+  .site-header .nav__links{gap:clamp(8px,2.2vw,16px)}
+  .site-header .nav__links a,.language-switch{font-size:12px}
+  .language-switch{gap:.35em}
+  .site-header .brand{width:22px}
+  .display-menu>summary{width:32px;padding-inline:4px}
+}
