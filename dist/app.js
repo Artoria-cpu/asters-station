@@ -147,7 +147,7 @@ function sync() {
   environment?.setPower(on);environment?.setActive(!away&&!dialog.open);
   gameTower?.update(hardwareView,paused);
   gamesSequence?.setPaused(paused||transitioning||dialog.open||document.hidden);
-  gamePack?.setPaused((paused&&!reduced.matches)||transitioning||document.hidden||booting);
+  gamePack?.setPaused((paused&&!reduced.matches)||transitioning||document.hidden);
   screenCursor.setActive(on&&!away&&!dialog.open&&!booting&&!transitioning&&!departing);
   screenVideo.setActive(on&&!paused&&(hardwareView.heroVisible??!away)&&!dialog.open&&!booting&&!transitioning&&!document.hidden);
   syncTubeCounter();
@@ -372,7 +372,7 @@ gamePack=createGamePack({
   trigger:packTrigger,
   stage:document.getElementById('game-pack-stage'),
   dialog, clips:packCards, reduced,
-  canScrollOpen:()=>document.getElementById('games').dataset.assembly==='ready'&&on&&!booting&&!transitioning,
+  canScrollOpen:()=>document.getElementById('games').dataset.assembly==='ready'&&!transitioning,
   onDetailChange(){sync();}
 });
 const gamesImpact=createGamesImpact(document.getElementById('games-title'),reduced);
@@ -387,7 +387,7 @@ gamesSequence=createGamesSequence(gamesSection,reduced,(room,progress)=>{
   // Crossing the tear mark starts a timed deal, even with a tiny wheel step.
   const crossed=previousTearProgress===0&&progress.open>0;
   previousTearProgress=progress.open;
-  if(crossed&&!reduced.matches&&room.section==='games'&&!packTrigger.disabled&&!dialog.open&&on&&!booting&&!transitioning){
+  if(crossed&&!reduced.matches&&room.section==='games'&&!packTrigger.disabled&&!dialog.open&&!transitioning){
     gamePack.open({focus:false});
   }
 });
