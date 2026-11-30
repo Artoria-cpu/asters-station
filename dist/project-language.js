@@ -1,5 +1,44 @@
 // Paragraph positions match the source catalog so the tower can group controls and project notes.
 const chineseProjects = {
+  'warehouse-skateboard': {
+    description: [
+      '你是一块在仓库滑板公园里飞驰的滑板。在时间耗尽前完成各种招式来拿分。',
+      '不需要握任何手柄。Leap Motion 传感器读取你的右手：手掌放平即可滑行，左右移动来转向，切换不同手势就能做出豚跳、转板、尖翻和磨杆。'
+    ],
+    controls: '右手放平、掌心朝下滑行，左右移动转向。抬起手和手臂做豚跳，比 V 字手势做转板，翻掌朝上做尖翻，握拳可在栏杆上磨杆。',
+    course: 'ArtCenter 课程项目 · Alt Ctrl · 挑战三：Leap Motion · 2026 年秋季',
+    role: '地图与关卡设计，四人团队。',
+    notes: [
+      '我负责地图和关卡。第一次试玩后，玩家说缺少在地图里四处移动的理由，于是我把关卡重新设计成了现在的仓库滑板公园。',
+      '试玩者觉得手势难以识别，也不知道该做哪个手势，还有人写道“手臂好酸”。我们换了一套手势，加入教程和镜头运动，让游戏专注于招式和手感。我们的收获是：要教会玩家怎么操作，顺应玩家的预期，也别让控制器去做它做不到的事。'
+    ]
+  },
+  'voices': {
+    description: [
+      '《Voices》是一款通过 Twitch 聊天来玩的时间循环游戏。女孩在回家路上开始听到脑海里的声音，这些声音正是曾被附身的观众。与此同时，一个假装新手的玩家发出红色假弹幕，想把她引向一面会附身的镜子。',
+      '游戏没有手柄。观众在聊天里打字，关键词系统把文字转换成行动。每遇到危险，游戏会放慢到 0.2 倍速，聊天有 15 秒投票，她会执行得票最多的行动。她死去时场景重置：她会忘记，但观众记得。'
+    ],
+    controls: '在每个 15 秒的慢动作窗口里，在 Twitch 聊天中输入行动，例如“向司机挥手”或“跑向水桶”。得票最多的行动胜出。',
+    course: 'ArtCenter 课程项目 · 游戏设计挑战 · Twine / 时间',
+    role: '游戏设计、AI 美术与 AI 程序调整，两人团队。',
+    notes: [
+      '每个事件都有自己的关键词表，也收录了常见拼写错误，并用优先级规则处理冲突：在火桶旁，“水桶”优先于“水”。在投票之外，她大约有 40% 的概率复述观众的话，并回应“救命”“冷静”“谢谢”等词，让观众看到自己的话被听见了。',
+      '在 15 名玩家的试玩中，慢动作投票最让人印象深刻，最大的问题是不知道该输入什么。我们让她能回应玩家提到的名字、在看不懂消息时说出来，重新调整了关卡，并加入由关键词选择的结局。游戏能听懂多少词，决定了玩家是否觉得自己被理解。'
+    ]
+  },
+  'data-deforestation': {
+    description: [
+      '尽可能多地砍树，为数据中心腾出空间。你要让电锯的电量保持充足，锯倒树干，再甩掉那些想阻止你的动物。',
+      '游戏使用我们自制的纸板电锯来操作。拉动启动绳可以在游戏里发动引擎，移动和摇晃控制器可以锯树、甩掉动物。'
+    ],
+    controls: '拉绳发动引擎；移动、摇晃电锯来锯树和甩掉动物。',
+    course: 'ArtCenter 课程项目 · Alt Ctrl · 挑战一：纸板 · 2026 年秋季',
+    role: '主要纸板结构工程师：负责控制器的硬件设计与搭建，三人团队。',
+    notes: [
+      '受任天堂 Labo 钓鱼竿橡皮筋阻力的启发，控制器用缠着绳子和橡皮筋的线轴做成。输入导线穿过线轴的中空内芯，让线轴转动时不会缠线；导线露出的一端随线轴转动碰到接地端，就会触发加速。电锯的锯片用激光切割纸板做成，共五个部件。',
+      '控制器第一次能用并不代表做完了。任何会移动的部件迟早会移位，所以我们尽早做压力测试，提高了锯树和摇晃的灵敏度，给拉绳加了把手，加入状态提示和教程，并给控制器做了电锯外壳，因为外观会告诉玩家该怎么用它。'
+    ]
+  },
   'flappy-bird-cover': {
     description: [
       '我复刻了初代 Flappy Bird，用它练习游戏开发。赛道没有终点，看看自己能把最高分刷到多少。',
@@ -423,8 +462,10 @@ const chineseProjects = {
 };
 
 export function localizedProject(project, lang) {
-  if (!project?.url || !lang?.toLowerCase().startsWith('zh')) return project;
-  const slug = project.url.split(/[?#]/, 1)[0].replace(/\/$/, '').split('/').pop();
+  if (!project || !lang?.toLowerCase().startsWith('zh')) return project;
+  // Projects without an itch.io page name their translation with `slug`.
+  const slug = project.slug || project.url?.split(/[?#]/, 1)[0].replace(/\/$/, '').split('/').pop();
+  if (!slug) return project;
   const translation = chineseProjects[slug];
   return translation ? {...project, ...translation} : project;
 }

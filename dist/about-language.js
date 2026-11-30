@@ -37,7 +37,7 @@ const copy = [
   ['QA Tester Intern · 2019.12','游戏测试实习生 · 2019.12'],
   ['Let’s talk games','聊聊游戏吧'], ['Let’s talk games.','聊聊游戏吧。'],
   ['About a project, an idea, or working together.','聊聊你的项目、想法，或一起做游戏的可能。'],
-  ['Contact details','联系方式'], ['EMAIL','邮箱'], ['Email coming soon','邮箱待公布'], ['Artoria on itch.io','Artoria 的 itch.io 主页'],
+  ['Contact details','联系方式'], ['EMAIL','邮箱'], ['Email coming soon','邮箱待公布'], ['Artoria on itch.io','Artoria 的 itch.io 主页'], ['Artoria-cpu on GitHub','Artoria-cpu 的 GitHub 主页'],
   ['Profile coming soon','主页待公布'], ['Back to screen ↑','回到屏幕 ↑'],
   ['Games & development notes','游戏与开发笔记'], ['Acknowledgements','致谢'],
   ['"Nostalgia Loop 2 (Beneath the Stars)" by Dylan Kelk/SilverIllusionist (Freesound).',

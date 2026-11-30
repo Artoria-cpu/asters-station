@@ -20,6 +20,8 @@ function setup({reduced=false,clips=screenClips,wheelOpen=false}={}){
     querySelector(selector){const match=node=>selector[0]==='#'?node.id===selector.slice(1):node.className.split(' ').includes(selector.slice(1));for(const child of this.children){if(match(child))return child;const found=child.querySelector(selector);if(found)return found;}return null;}
     setAttribute(key,value){this.attributes.set(key,String(value));}
     getAttribute(key){return this.attributes.get(key)??null;}
+    get href(){return this.getAttribute('href')??'';}
+    set href(value){this.setAttribute('href',value);}
     hasAttribute(key){return key==='src'||key==='poster'?!!this[key]:this.attributes.has(key);}
     removeAttribute(key){this.attributes.delete(key);if(key==='src'||key==='poster')this[key]='';}
     focus(){doc.activeElement=this;focuses.push(this);this.dispatchEvent(new Event('focus'));}
@@ -34,7 +36,7 @@ function setup({reduced=false,clips=screenClips,wheelOpen=false}={}){
   stage.append(trigger,deck,closePack,hint);deck.clientWidth=400;deck.scrollWidth=clips.length*180;
   const dialog=make('dialog',{id:'work-dialog'});dialog.open=false;dialog.showCount=0;
   dialog.showModal=()=>{dialog.open=true;dialog.showCount++;};dialog.close=()=>{dialog.open=false;dialog.dispatchEvent(new Event('close'));};
-  const nodes={};for(const [name,tag,id]of [['closeDetail','button','close-work'],['video','video','card-detail-video'],['detailTitle','h3','card-detail-title'],['status','p','card-detail-status']]){nodes[name]=make(tag,{id});dialog.append(nodes[name]);}
+  const nodes={};for(const [name,tag,id]of [['closeDetail','button','close-work'],['video','video','card-detail-video'],['detailTitle','h3','card-detail-title'],['status','p','card-detail-status'],['projectLink','a','project-link']]){nodes[name]=make(tag,{id});dialog.append(nodes[name]);}
   const video=nodes.video;video.paused=true;video.loads=0;video.pauses=0;
   video.pause=()=>{video.pauses++;video.paused=true;video.dispatchEvent(new Event('pause'));};video.load=()=>video.loads++;
   video.play=()=>{const done=deferred();plays.push(done);video.paused=false;return done.promise;};
@@ -53,12 +55,12 @@ function setup({reduced=false,clips=screenClips,wheelOpen=false}={}){
   return {controller,trigger,stage,deck,closePack,hint,dialog,doc,...nodes,reducedMotion,motions,focuses,plays,detailChanges,emit,wheel,set time(value){now=value;},get cards(){return deck.children;}};
 }
 
-test('one downward wheel starts the full nine-card flight and arrival needs no further scrolling',async()=>{
+test('one downward wheel starts the full collection flight and arrival needs no further scrolling',async()=>{
   const ui=setup({clips:packCards,wheelOpen:true});
   await flush();ui.time=400;
   assert(ui.wheel(ui.trigger,{deltaY:60,deltaX:0,deltaMode:0}).defaultPrevented);
   assert(ui.controller.opening);assert.equal(ui.motions.length,1);
-  const flight=ui.motions[0];assert(!flight.args.scrub);assert.equal(flight.args.cards.length,9);
+  const flight=ui.motions[0];assert(!flight.args.scrub);assert.equal(flight.args.cards.length,packCards.length);
   assert(ui.closePack.hidden);ui.emit(ui.closePack,'click');ui.emit(ui.doc,'keydown',{key:'Escape',target:ui.trigger});
   assert(ui.controller.opening);assert(!flight.cancelled);
   ui.controller.open();assert.equal(ui.motions.length,1,'a running release cannot start twice');
@@ -177,30 +179,29 @@ test('literal card names, external detail close and full collapse clear the sole
   assert.deepEqual(ui.detailChanges,[true,false]);ui.plays[0].reject(new Error('late failure'));await flush();assert.equal(ui.status.textContent,'');
 });
 
-test('the nine-card collection deals every slot and lets keyboard users explore only revealed projects',async()=>{
+test('the eight group projects deal face up, support keyboard selection, and show only their own project links',async()=>{
   const ui=setup({reduced:true,clips:packCards});
   ui.emit(ui.trigger,'click');await flush();
-  assert.equal(ui.motions[0].args.cards.length,9);
+  assert.equal(ui.motions[0].args.cards.length,8);
+  assert.equal(ui.trigger.getAttribute('aria-label'),'Open group projects pack of eight cards');
   const faces=ui.cards.filter(card=>card.tagName==='BUTTON');
-  const backs=ui.cards.filter(card=>card.tagName==='DIV');
+  assert.equal(faces.length,ui.cards.length);
   assert.deepEqual(faces.map(card=>card.querySelector('.game-card-title').textContent),[
-    'A Day on an Island','Just Another Mushroom Poisoning Case','Serial Deminer','Everything is Alive','Praziquantel'
+    'A Day on an Island','Just Another Mushroom Poisoning Case','Serial Deminer','Everything is Alive','Praziquantel',
+    'Voices','Data Deforestation','Warehouse Skateboard'
   ]);
-  assert.equal(backs.length,4);
-  for(const card of backs){
-    assert.equal(card.getAttribute('aria-hidden'),'true');
-    assert.equal(card.tabIndex,undefined);
-    ui.emit(card,'click');assert.equal(ui.dialog.open,false);
-  }
   ui.emit(ui.deck,'keydown',{key:'End'});assert.equal(ui.doc.activeElement,faces.at(-1));
   ui.emit(ui.deck,'keydown',{key:'ArrowRight'});assert.equal(ui.doc.activeElement,faces[0]);
   ui.emit(ui.deck,'keydown',{key:'ArrowLeft'});assert.equal(ui.doc.activeElement,faces.at(-1));
-  for(const [i,face] of faces.entries()){
+  // Open an itch card again after the three offline projects to check that its link is restored.
+  for(const i of [...faces.keys(),0]){
+    const face=faces[i],project=packCards[i];
     ui.emit(face,'click');
-    assert.equal(ui.detailTitle.textContent,packCards[i].name);
+    assert.equal(ui.detailTitle.textContent,project.name);
     assert.equal(ui.dialog.dataset.detailKind,'project');
+    assert.equal(ui.projectLink.hidden,!project.url);
+    assert.equal(ui.projectLink.getAttribute('href'),project.url??null);
     assert.equal(ui.plays.length,0);
     ui.emit(ui.closeDetail,'click');assert.equal(ui.doc.activeElement,face);
   }
-  assert(backs.every(card=>!card.hasAttribute('aria-pressed')));
 });

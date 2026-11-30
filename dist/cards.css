@@ -134,3 +134,14 @@ dialog .card-inspect{--inspect-accent:#b1d8d0!important}
     -webkit-mask-image:linear-gradient(96.5deg,#000 0 82%,transparent 82.2%);mask-image:linear-gradient(96.5deg,#000 0 82%,transparent 82.2%)}
   .inspect-reading::before,.inspect-reading::after{bottom:-.42em;left:calc(var(--art) * .8 - .7em);font-size:clamp(170px,20vw,320px)}
 }
+
+/* Projects without an itch.io page have no link. */
+.inspect-link[hidden]{display:none}
+
+/* Eight face-up cards, no backs: centre the short last row at every width. */
+@media(min-width:961px){.pack-deck>button.game-card:nth-child(6){grid-column:3/span 2}}
+@media(min-width:761px) and (max-width:960px){
+  .pack-deck>button.game-card:nth-child(4){grid-column:span 4}
+  .pack-deck>button.game-card:nth-child(7){grid-column:3/span 4}
+}
+@media(max-width:760px){.pack-deck>button.game-card:nth-child(5){grid-column:span 4}}

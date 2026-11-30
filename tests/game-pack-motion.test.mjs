@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {gsap} from '../dist/vendor/gsap/index.js';
 import {createPackTimeline,createPackMotion,packLocalPoint,PACK_RELEASE} from '../dist/game-pack-motion.js';
+import {packCards} from '../dist/pack-projects.js';
 
 const part=()=>({x:0,y:0,z:14,scaleX:1,scaleY:1,rotation:0,rotationX:0,rotationY:0,xPercent:0,yPercent:0,transformPerspective:0,clipPath:"none",opacity:1,visibility:'visible'});
 
@@ -9,14 +10,14 @@ test('the real timeline tears in place, opens the light from right to left and l
   const pack=part(),rig={...part(),rotationX:45,rotationY:-16},tear=part(),body=part(),stack=part(),camera=part(),screen=part();
   const dim={...part(),opacity:0},spot={...part(),opacity:0};
   Object.assign(rig,{'--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0,'--burst':0,'--burst-scale':1,'--burst-turn':0,'--glint':-.35});stack['--card-rise']='0px';
-  const cardReflections=Array.from({length:9},()=>({...part(),opacity:0}));
-  const inserts=Array.from({length:9},part),flights=Array.from({length:9},()=>({...part(),opacity:0}));
+  const cardReflections=packCards.map(()=>({...part(),opacity:0}));
+  const inserts=packCards.map(part),flights=packCards.map(()=>({...part(),opacity:0}));
   let releases=0,completed=0;
   const timeline=createPackTimeline({rig,tear,body,stack,inserts,flights,extract:220,screen,camera,dim,spot,cardReflections,
     handoff(){releases++;flights.forEach((flight,index)=>Object.assign(flight,{x:600-index*80,y:160,scaleX:.65,scaleY:.65,rotationY:78}));},onComplete:()=>completed++});
   try{
     const dealDuration=timeline.duration()-PACK_RELEASE;
-    assert(dealDuration>2&&dealDuration<2.4,'the nine-card flight and final bounce settle in just over two seconds');
+    assert(dealDuration>2&&dealDuration<2.4,'the card flight and final bounce settle in just over two seconds');
     timeline.time(.55,false);assert.equal(rig['--interior-light'],0);
     timeline.time(.8,false);assert(rig['--tear-gap']>0&&rig['--tear-gap']<.05);
     assert(rig['--tear-span']>.15&&rig['--tear-span']<.30);
@@ -100,7 +101,7 @@ function motionScene(){
   for(const name of ['pack-tear','pack-body','pack-mouth','pack-lip','pack-tear-fold'])rig.append(node(name));
   rig.append(stack);pack.append(rig);camera.append(pack);
   const deck=node('pack-deck',40,70,760,500);deck.hidden=true;
-  const cards=Array.from({length:9},(_,index)=>node('game-card',index%5*185,Math.floor(index/5)*235,160,210));deck.append(...cards);camera.append(deck);stage.append(camera);
+  const cards=packCards.map((_,index)=>node('game-card',index%5*185,Math.floor(index/5)*235,160,210));deck.append(...cards);camera.append(deck);stage.append(camera);
   return {screen,stage,camera,pack,rig,stack,deck,cards,listeners,observers,get reads(){return reads;},
     project(value){projection=value;},hidden(){doc.hidden=true;listeners.get('document:visibilitychange')?.();}};
 }
@@ -148,7 +149,7 @@ test('real cards hand off in the current scene plane, keep their parents and end
   }finally{motion.cancel();gsap.ticker.sleep();}
 });
 
-test('all nine cards leave the pouch, fan into distinct lanes and land at their individual angles',async()=>{
+test('all project cards leave the pouch, fan into distinct lanes and land at their individual angles',async()=>{
   const scene=motionScene();scene.deck.clientWidth=scene.deck.offsetWidth=360;
   scene.cards.forEach((card,index)=>{
     card.offsetLeft=index%2*180;card.offsetTop=Math.floor(index/2)*235;
@@ -164,7 +165,7 @@ test('all nine cards leave the pouch, fan into distinct lanes and land at their 
       timeline.time(PACK_RELEASE+.012+elapsed,false);flight.push(center());
       if(elapsed===.4){
         assert(scene.cards.every(c=>c.opacity>.99&&c.z>0&&c.yPercent<0));
-        assert.equal(new Set(scene.cards.map(c=>Math.round(c.xPercent))).size,9);
+        assert.equal(new Set(scene.cards.map(c=>Math.round(c.xPercent))).size,scene.cards.length);
       }
     }
     const steps=flight.slice(1).map((y,i)=>y-flight[i]);

@@ -1,14 +1,14 @@
 import {onLanguageChange,tr} from './site-language.js';
-import {initAboutLanguage} from './about-language.js';
+import {initAboutLanguage} from './about-language.js?v=121';
 import { createAsciiTitle } from './ascii-title.js?v=80';
 import { initScreenLens, setScreenLens, screenContentPoint, screenSourcePoint, screenLensPoint } from './screen-lens.js';
 import { createCharacter, characterViewport } from './character.js?v=72';
 import { bindCharacterDrag } from './character-drag.js?v=65';
 import { createCrt } from './crt.js?v=45';
-import { createGamePack } from './game-pack.js?v=129';
-import { packCards } from './pack-projects.js?v=116';
+import { createGamePack } from './game-pack.js?v=131';
+import { packCards } from './pack-projects.js?v=119';
 import { mountPackFoil } from './pack-foil.js?v=94';
-import { createPackAssembly } from './game-pack-assembly.js?v=95';
+import { createPackAssembly } from './game-pack-assembly.js?v=96';
 import { createGamesImpact } from './games-impact.js?v=115';
 import { createGamesSequence } from './games-sequence.js?v=119';
 import { createGameTower } from './game-tower.js?v=129';
