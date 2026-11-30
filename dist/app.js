@@ -1,4 +1,4 @@
-import {initLanguageControls,onLanguageChange,tr} from './site-language.js';
+import {onLanguageChange,tr} from './site-language.js';
 import {initAboutLanguage} from './about-language.js';
 import { createAsciiTitle } from './ascii-title.js?v=80';
 import { initScreenLens, setScreenLens, screenContentPoint, screenSourcePoint, screenLensPoint } from './screen-lens.js';
@@ -28,7 +28,6 @@ import { initScreenExit, SCREEN_PAGE_TRAVEL } from './screen-exit.js?v=123';
 import { createAchievement } from './achievement.js';
 import { characterSurface, ROOM_NEAR_DISTANCE } from './room-motion.js?v=74';
 
-initLanguageControls(document);
 initAboutLanguage(document);
 
 const monitor = document.getElementById('monitor'), source = document.getElementById('character');

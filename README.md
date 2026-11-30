@@ -1,6 +1,6 @@
 # Aster's Station
 
-Aster's interactive game design portfolio, in English and Simplified Chinese. Explore gameplay on the CRT display, browse the 23-layer cassette tower, and open the Group Projects card pack.
+Aster's interactive game design portfolio. Explore gameplay on the CRT display, browse the 23-layer cassette tower, and open the Group Projects card pack.
 
 [Visit Aster's Station](https://artoria-cpu.github.io/asters-station/)
 
