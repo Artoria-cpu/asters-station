@@ -1,7 +1,7 @@
-import {bindCardInspector} from './game-card-inspect.js?v=117';
+import {bindCardInspector} from './game-card-inspect.js?v=119';
 import {tr,onLanguageChange} from './site-language.js';
 import {localizedProject} from './project-language.js';
-import {createPackMotion,bindPackHover} from './game-pack-motion.js?v=106';
+import {createPackMotion,bindPackHover} from './game-pack-motion.js?v=118';
 
 export function bindPackScrollOpen({trigger,open,isOpen,canScrollOpen}){
   const doc=trigger.ownerDocument,view=doc.defaultView,now=()=>view.performance.now();

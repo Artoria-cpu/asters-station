@@ -30,6 +30,7 @@ export function bindCardInspector({dialog,deck,cards,clips,reduce,onDetailChange
     back.querySelector('#inspect-title').textContent=project.name;
     back.querySelector('.inspect-issue').textContent=t('NO. ','编号 ')+String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
     back.querySelector('.inspect-image img').src=project.cover||project.cardArt||project.poster;
+    back.querySelector('.inspect-image').dataset.no=reading.dataset.no=String(index+1).padStart(2,'0');
     back.querySelector('.inspect-description').replaceChildren(...project.description.map(text=>node('p',text)));
     const facts=back.querySelector('.inspect-facts');
     facts.replaceChildren();
