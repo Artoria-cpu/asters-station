@@ -9,7 +9,7 @@ export function cardArcPercent(startY,cardHeight,rise){
   return -25*(up+down)**2/cardHeight;
 }
 
-export function createPackTimeline({rig,tear,body,stack,inserts,flights,extract,handoff,onComplete,screen,camera,cardReflections=[],headroom=0,arcForCard=i=>-120-i*12}){
+export function createPackTimeline({rig,tear,body,stack,inserts,flights,extract,handoff,onComplete,screen,camera,cardReflections=[],headroom=0,arcForCard=i=>-120-i*12,dim=null,spot=null}){
   const timeline=gsap.timeline({paused:true,defaults:{ease:'power2.out'},onComplete});
   timeline.addLabel('lift',0).addLabel('pull',.28).addLabel('tear',.58).addLabel('break',1.12).addLabel('open',1.14).addLabel('extract',1.39).addLabel('deal',PACK_RELEASE);
   timeline.to(rig,{x:4,y:-3,rotationX:39,rotationY:-18,rotation:0,duration:.13},'pull')
@@ -24,11 +24,14 @@ export function createPackTimeline({rig,tear,body,stack,inserts,flights,extract,
     .to(tear,{x:25,y:-14,z:28,rotationX:-23,rotationY:-21,rotation:7,duration:.2,ease:'power1.inOut'},.76)
     .to(tear,{x:86,y:-58,z:52,rotationX:-35,rotationY:-34,rotation:20,duration:.3,ease:'power2.in'},'break')
     .to(tear,{x:143,y:-115,z:58,rotation:31,opacity:0,duration:.26,ease:'power1.in'},1.42);
-  if(camera)timeline.to(camera,{scaleX:1.025,scaleY:1.025,duration:.47,ease:'power2.inOut'},.65)
-    .to(camera,{scaleX:1.05,scaleY:1.05,duration:.18},'break')
+  // The camera pushes in on the pack while it is torn, punches at the break, and pulls back out for the deal.
+  if(camera)timeline.to(camera,{scaleX:1.17,scaleY:1.17,duration:.86,ease:'power2.inOut'},.26)
+    .to(camera,{scaleX:1.24,scaleY:1.24,duration:.18,ease:'power3.out'},'break')
     .to(camera,{scaleX:1,scaleY:1,duration:.6,ease:'power2.inOut'},1.62);
   if(camera&&headroom)timeline.to(camera,{y:headroom,duration:.86,ease:'sine.inOut'},.72)
     .to(camera,{y:0,duration:1.07,ease:'sine.inOut'},2.50);
+  // A fine tremble while the foil gives, before the hard shake of the break.
+  if(screen)[[1,-1],[-2,1],[2,1],[-1,-2],[2,-1],[-2,2],[1,1],[-2,-1],[2,2],[-1,1]].forEach(([x,y],k)=>timeline.to(screen,{x,y,duration:.05,ease:'none'},.6+k*.05));
   if(screen)timeline.to(screen,{x:-3,y:2,duration:.035,ease:'none'},'break')
     .to(screen,{x:4,y:-2,duration:.05,ease:'none'},1.155)
     .to(screen,{x:-2,y:1,duration:.05,ease:'none'},1.205)
@@ -43,8 +46,35 @@ export function createPackTimeline({rig,tear,body,stack,inserts,flights,extract,
   timeline.to(rig,{'--pouch-empty':1,duration:.76,ease:'sine.inOut'},'extract+=.12');
   timeline.to(body,{rotationX:2,duration:.35},'open');
   timeline.to(rig,{rotationX:10,rotationY:-10,rotation:-2,duration:.54},'extract')
-    .to(stack,{y:-extract,'--card-rise':extract+'px',duration:PACK_RELEASE-1.39,ease:'power2.in'},'extract');
+    .to(stack,{y:-extract,'--card-rise':extract+'px',duration:PACK_RELEASE-1.39,ease:'expo.in'},'extract');
+  // The room goes dark around the pack and a spotlight drops onto it (flickering on like a stage light);
+  // a glint runs across the foil as it tilts in the light, and again when it breaks. Lights come back for the deal.
+  if(dim)timeline.to(dim,{opacity:.82,duration:.75,ease:'power2.inOut'},.12)
+    .to(dim,{opacity:0,duration:.9,ease:'power2.inOut'},PACK_RELEASE+.1);
+  if(spot)timeline.to(spot,{opacity:.75,duration:.04,ease:'none'},.5).to(spot,{opacity:.25,duration:.05,ease:'none'},.54)
+    .to(spot,{opacity:1,duration:.06,ease:'none'},.6)
+    .to(spot,{opacity:0,duration:.8,ease:'power2.in'},PACK_RELEASE+.1);
+  timeline.fromTo(rig,{'--glint':-.35},{'--glint':1.35,duration:.62,ease:'sine.inOut',immediateRender:false},.52)
+    .fromTo(rig,{'--glint':-.35},{'--glint':1.35,duration:.3,ease:'power2.out',immediateRender:false},'break');
+  // Rainbow light: it leaks from the seam as the foil tears, flashes when it breaks, swells as the stack
+  // rises and blows out with the deal. The rays keep turning slowly the whole time.
+  timeline.to(rig,{'--burst':.35,duration:.5,ease:'power1.in'},'tear')
+    .to(rig,{'--burst':1,'--burst-scale':1.18,duration:.08,ease:'power3.out'},'break')
+    .to(rig,{'--burst':.62,'--burst-scale':1,duration:.24,ease:'power2.out'},1.2)
+    .to(rig,{'--burst':1,'--burst-scale':1.1,duration:.3,ease:'power2.in'},'extract')
+    .to(rig,{'--burst':1.25,'--burst-scale':1.55,duration:.06,ease:'power3.out'},PACK_RELEASE)
+    .to(rig,{'--burst':0,'--burst-scale':1.9,duration:.75,ease:'power2.out'},PACK_RELEASE+.06)
+    .fromTo(rig,{'--burst-turn':0},{'--burst-turn':70,duration:2.6,ease:'none',immediateRender:false},'tear');
+  // The stack sinks a hair before it is fired out; the pack kicks back and the frame shakes as it goes.
+  timeline.to(stack,{y:7,duration:.1,ease:'power2.out'},'extract-=.1')
+    .to(rig,{y:16,duration:.06,ease:'power3.out'},PACK_RELEASE)
+    .to(rig,{y:0,duration:.55,ease:'elastic.out(1,.38)'},PACK_RELEASE+.06);
+  if(screen)timeline.to(screen,{x:5,y:-4,duration:.03,ease:'none'},PACK_RELEASE)
+    .to(screen,{x:-4,y:3,duration:.045,ease:'none'},PACK_RELEASE+.03)
+    .to(screen,{x:2,y:-2,duration:.05,ease:'none'},PACK_RELEASE+.075)
+    .to(screen,{x:0,y:0,duration:.12},PACK_RELEASE+.125);
   timeline.call(handoff,[],PACK_RELEASE);
+
   timeline.to(inserts,{opacity:0,duration:.085},'deal');
   const fan=[-.94,.28,-.46,.94,-.72,.63,-.12,.44,.08];
   const heights=[.88,1.12,.96,1.05,.80,.99,.92,1.08,.84];
@@ -54,17 +84,17 @@ export function createPackTimeline({rig,tear,body,stack,inserts,flights,extract,
     const rest=parseFloat(card.style?.getPropertyValue?.('--rest-angle'))||0;
     const launch=PACK_RELEASE+.012+index*releaseStep,duration=1.60+.30*gain,half=duration/2,land=launch+duration;
     timeline.to(card,{opacity:1,duration:.045},launch)
-      .fromTo(card,{clipPath:'inset(0 0 55% 0 round 6px)'},{clipPath:'inset(0 0 0% 0 round 6px)',duration:.13,immediateRender:false},launch)
+      .fromTo(card,{clipPath:'inset(0 0 55% 0 round 6px)'},{clipPath:'inset(0 0 0% 0 round 6px)',duration:.08,immediateRender:false},launch)
       .to(card,{x:0,duration,ease:'sine.inOut'},launch)
       .to(card,{y:0,duration,ease:'none'},launch)
       .fromTo(card,{yPercent:0},{yPercent:()=>arcForCard(index,gain),duration:half,ease:'power1.out',immediateRender:false},launch)
       .to(card,{yPercent:0,duration:half,ease:'power1.in'},launch+half)
-      .to(card,{xPercent:side*42,z:200+gain*40,rotation:side*24,rotationX:-38,rotationY:side*57,scaleX:1.10,scaleY:1.10,duration:duration*.21,ease:'power2.out'},launch)
+      .to(card,{xPercent:side*48,z:290+gain*70,rotation:side*28,rotationX:-42,rotationY:side*62,scaleX:1.18,scaleY:1.18,duration:duration*.21,ease:'expo.out'},launch)
       .to(card,{xPercent:side*85,z:104,rotation:side*39,rotationX:8,rotationY:-side*19,scaleX:.87,scaleY:.87,duration:duration*.30,ease:'sine.out'},launch+duration*.21)
       .to(card,{xPercent:0,z:0,rotation:rest+side*4,rotationX:3,rotationY:0,scaleX:1,scaleY:1,duration:duration*.49,ease:'power1.in'},launch+duration*.51)
-      .to(card,{y:-10,rotation:rest-side*2.8,duration:.09,ease:'power1.out'},land)
-      .to(card,{y:0,rotation:rest,rotationX:0,duration:.16,ease:'power1.inOut'},land+.09);
-    if(cardReflections[index])timeline.fromTo(cardReflections[index],{opacity:.65},{opacity:0,duration:.5,immediateRender:false},launch);
+      .to(card,{y:-12,rotation:rest-side*3.2,scaleX:1.03,scaleY:.97,duration:.08,ease:'power2.out'},land)
+      .to(card,{y:0,rotation:rest,rotationX:0,scaleX:1,scaleY:1,duration:.2,ease:'back.out(2.2)'},land+.08);
+    if(cardReflections[index])timeline.fromTo(cardReflections[index],{opacity:1},{opacity:0,duration:.8,ease:'power2.in',immediateRender:false},launch);
   });
   timeline.to(rig,{rotationX:42,rotationY:-16,rotation:0,duration:.5,ease:'power2.inOut'},2.4);
   return timeline;
@@ -104,6 +134,14 @@ export function createPackMotion({pack,stage,deck,cards,rig=pack.querySelector('
   });
   const planeCorners=markers(plane),stackCorners=markers(stack);
   inserts.forEach(insert=>element(insert,'pack-card-spill'));
+  element(rig,'pack-burst');element(body,'pack-glint');
+  // Darkness around the pack and the spotlight on it, laid in the scene behind / over the pack.
+  const dim=doc.createElement('i'),spot=doc.createElement('i');dim.className='pack-dim';spot.className='pack-spot';
+  for(const node of [dim,spot]){node.setAttribute('aria-hidden','true');transient.push(node);}
+  plane.prepend(dim);pack.after(spot);
+  const at=layoutPoint(pack,plane),packW=pack.offsetWidth||260,packH=pack.offsetHeight||380;
+  {const w=packW,h=packH;
+    for(const node of [dim,spot]){node.style.setProperty('--px',(at.x+w/2)+'px');node.style.setProperty('--py',(at.y+h*.45)+'px');node.style.setProperty('--pw',w+'px');node.style.setProperty('--ph',h+'px');}}
   let timeline,context,observer,settled=false,resetDone=false,resolve;
   const finished=new Promise(yes=>{resolve=yes;});
   function restore(){
@@ -128,9 +166,9 @@ export function createPackMotion({pack,stage,deck,cards,rig=pack.querySelector('
   context=gsap.context(()=>{
     gsap.set(cards,{transformPerspective:3200,opacity:0,x:0,y:0,rotation:0,rotationX:0,rotationY:0,scaleX:1,scaleY:1,transformOrigin:'50% 50%',willChange:'transform,opacity'});
     stage.setAttribute('data-pack-measuring','');deck.hidden=false;deck.style.visibility='visible';deck.style.overflow='visible';deck.inert=true;
-    if(camera)gsap.set(camera,{x:0,y:0,scaleX:1,scaleY:1,transformOrigin:'22% 65%',willChange:'transform'});
+    if(camera)gsap.set(camera,{x:0,y:0,scaleX:1,scaleY:1,transformOrigin:`${(at.x+packW/2).toFixed(0)}px ${(at.y+packH*.4).toFixed(0)}px`,willChange:'transform'});
     if(screen&&screen!==camera)gsap.set(screen,{x:0,y:0,willChange:'transform'});
-    gsap.set(rig,{rotationX:45,rotationY:-16,rotation:0,'--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0});
+    gsap.set(rig,{rotationX:45,rotationY:-16,rotation:0,'--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0,'--burst':0,'--burst-scale':1,'--burst-turn':0,'--glint':-.35});
     gsap.set(body,{transformOrigin:'50% 0%'});
     gsap.set(rig.querySelector('.pack-tear'),{transformOrigin:'90% 100%',z:.5});
     const flights=cards,arcs=[];
@@ -153,7 +191,7 @@ export function createPackMotion({pack,stage,deck,cards,rig=pack.querySelector('
       });
     };
     const cardReflections=flights.map(card=>element(card,'pack-deal-reflection'));
-    timeline=createPackTimeline({rig,tear:rig.querySelector('.pack-tear'),body,stack,inserts,flights,arcForCard:(i,gain)=>cardArcPercent(arcs[i].y,arcs[i].height,arcs[i].rise*gain),extract:Math.max(38,(pack.offsetHeight||360)*.23),handoff,onComplete:complete,screen,camera,cardReflections,headroom});
+    timeline=createPackTimeline({rig,tear:rig.querySelector('.pack-tear'),body,stack,inserts,flights,arcForCard:(i,gain)=>cardArcPercent(arcs[i].y,arcs[i].height,arcs[i].rise*gain),extract:Math.max(38,(pack.offsetHeight||360)*.23),handoff,onComplete:complete,screen,camera,cardReflections,headroom,dim,spot});
   });
   if(scrub){
     let handedOff=false;

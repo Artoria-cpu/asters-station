@@ -6,23 +6,28 @@ import {createPackTimeline,createPackMotion,packLocalPoint,PACK_RELEASE} from '.
 const part=()=>({x:0,y:0,z:14,scaleX:1,scaleY:1,rotation:0,rotationX:0,rotationY:0,xPercent:0,yPercent:0,transformPerspective:0,clipPath:"none",opacity:1,visibility:'visible'});
 
 test('the real timeline tears in place, opens the light from right to left and leaves the bag pitched back',()=>{
-  const pack=part(),rig={...part(),rotationX:45,rotationY:-16},tear=part(),body=part(),stack=part(),camera=part();
-  Object.assign(rig,{'--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0});stack['--card-rise']='0px';
+  const pack=part(),rig={...part(),rotationX:45,rotationY:-16},tear=part(),body=part(),stack=part(),camera=part(),screen=part();
+  const dim={...part(),opacity:0},spot={...part(),opacity:0};
+  Object.assign(rig,{'--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0,'--burst':0,'--burst-scale':1,'--burst-turn':0,'--glint':-.35});stack['--card-rise']='0px';
   const cardReflections=Array.from({length:9},()=>({...part(),opacity:0}));
   const inserts=Array.from({length:9},part),flights=Array.from({length:9},()=>({...part(),opacity:0}));
   let releases=0,completed=0;
-  const timeline=createPackTimeline({rig,tear,body,stack,inserts,flights,extract:220,screen:camera,camera,cardReflections,
+  const timeline=createPackTimeline({rig,tear,body,stack,inserts,flights,extract:220,screen,camera,dim,spot,cardReflections,
     handoff(){releases++;flights.forEach((flight,index)=>Object.assign(flight,{x:600-index*80,y:160,scaleX:.65,scaleY:.65,rotationY:78}));},onComplete:()=>completed++});
   try{
-    assert(timeline.duration()-PACK_RELEASE>=1.8&&timeline.duration()-PACK_RELEASE<2.3);
+    const dealDuration=timeline.duration()-PACK_RELEASE;
+    assert(dealDuration>2&&dealDuration<2.4,'the nine-card flight and final bounce settle in just over two seconds');
     timeline.time(.55,false);assert.equal(rig['--interior-light'],0);
     timeline.time(.8,false);assert(rig['--tear-gap']>0&&rig['--tear-gap']<.05);
     assert(rig['--tear-span']>.15&&rig['--tear-span']<.30);
     timeline.time(.98,false);const held={x:tear.x,y:tear.y},tensionX=rig.x;timeline.time(1.1,false);
     assert.deepEqual({x:tear.x,y:tear.y},held);assert.notEqual(rig.x,tensionX,'the foil shakes while the seal resists');
-    assert.equal(camera.x,0);const slit=rig['--tear-gap'];assert(slit<.08);
-    timeline.time(1.2,false);assert.notEqual(camera.x,0);assert(camera.scaleX>1.025);
+    assert.notEqual(screen.x,0,'the screen trembles while the seal is still under tension');assert.equal(camera.x,0);
+    const slit=rig['--tear-gap'],closeUp=camera.scaleX;assert(slit<.08);assert(closeUp>1.15);
+    assert(dim.opacity>.8&&spot.opacity===1);
+    timeline.time(1.2,false);assert.notEqual(screen.x,0);assert(camera.scaleX>closeUp);
     assert(rig['--tear-gap']>slit&&rig['--tear-gap']<.25);
+    timeline.time(1.30,false);assert.equal(camera.scaleX,1.24);assert.equal(camera.scaleY,1.24);
     timeline.time(1.65,false);assert(stack.y<0&&stack.y>-220);assert.equal(releases,0);
     timeline.time(PACK_RELEASE,false);assert.equal(releases,1);assert.equal(stack.y,-220);assert(flights.every(flight=>flight.rotationY===78));
     timeline.time(1.95,false);assert.equal(rig['--tear-span'],1);assert.equal(rig['--tear-gap'],1);assert.equal(rig['--interior-light'],1);
@@ -36,6 +41,7 @@ test('the real timeline tears in place, opens the light from right to left and l
     timeline.totalProgress(1,false);assert.equal(completed,1);assert.equal(rig.rotationX,42);assert.equal(rig.rotationY,-16);
     assert.deepEqual(pack,part(),'the original package is never moved, dropped or hidden');
     assert(cardReflections.every(effect=>effect.opacity===0));assert.equal(rig['--interior-light'],.4);assert.equal(rig['--pouch-empty'],1);
+    assert.equal(dim.opacity,0);assert.equal(spot.opacity,0);assert.equal(rig['--burst'],0);
     flights.forEach(flight=>{assert.equal(flight.x,0);assert.equal(flight.y,0);assert.equal(flight.scaleX,1);assert.equal(flight.scaleY,1);assert.equal(flight.rotationY,0);assert.equal(flight.opacity,1);});
   }finally{timeline.kill();gsap.ticker.sleep();}
 });
@@ -58,7 +64,7 @@ function motionScene(){
     const value={className,children:[],parentNode:null,offsetParent:null,ownerDocument:doc,hidden:false,inert:false,attributes:new Map(),
       offsetLeft:left,offsetTop:top,offsetWidth:width,offsetHeight:height,scrollLeft:0,scrollTop:0,
       x:0,y:0,z:0,scaleX:1,scaleY:1,rotation:0,rotationX:0,rotationY:0,xPercent:0,yPercent:0,transformPerspective:0,clipPath:"none",opacity:1,visibility:'visible',transformOrigin:'',willChange:'',
-      '--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0,'--card-rise':'0px',
+      '--pouch-empty':0,'--tear-span':0,'--tear-gap':0,'--interior-light':0,'--card-rise':'0px','--burst':0,'--burst-scale':1,'--burst-turn':0,'--glint':-.35,
       style:{visibility:'',overflow:'auto',transform:'',setProperty(name,property){this[name]=property;}},
       getBoundingClientRect(){
         reads++;let x=this.offsetLeft+(this.x||0),y=this.offsetTop+(this.y||0);
@@ -70,6 +76,14 @@ function motionScene(){
       },
       setAttribute(name,property){this.attributes.set(name,property);},removeAttribute(name){this.attributes.delete(name);},
       append(...items){for(const item of items){item.remove();item.parentNode=item.offsetParent=this;this.children.push(item);}},
+      prepend(...items){for(const item of items.reverse()){item.remove();item.parentNode=item.offsetParent=this;this.children.unshift(item);}},
+      after(...items){
+        const parent=this.parentNode;
+        if(!parent)return;
+        for(const item of items.reverse()){
+          item.remove();item.parentNode=item.offsetParent=parent;parent.children.splice(parent.children.indexOf(this)+1,0,item);
+        }
+      },
       remove(){if(this.parentNode){const siblings=this.parentNode.children;siblings.splice(siblings.indexOf(this),1);this.parentNode=this.offsetParent=null;}},
       replaceChildren(...items){for(const child of [...this.children])child.remove();this.append(...items);},
       querySelector(selector){const name=selector.slice(1);for(const child of this.children){if(child.className.split(' ').includes(name))return child;const nested=child.querySelector(selector);if(nested)return nested;}return null;},
@@ -109,6 +123,9 @@ test('real cards hand off in the current scene plane, keep their parents and end
     assert.equal(scene.reads,0,'creation does not cache viewport rectangles that will age as the scene bends');
     assert.equal(scene.pack.parentNode,scene.camera);assert(scene.cards.every(card=>card.parentNode===scene.deck));
     assert(scene.rig.querySelector('.pack-card-spill'));assert.equal(scene.deck.inert,true);
+    assert.equal(scene.camera.children[0].className,'pack-dim');
+    assert.equal(scene.camera.children[scene.camera.children.indexOf(scene.pack)+1].className,'pack-spot');
+    assert(scene.rig.querySelector('.pack-burst'));assert(scene.rig.querySelector('.pack-glint'));
     scene.project(({x,y})=>{const z=1+x*.0003+y*.0006;return {x:45+(x*.86+y*.13)/z,y:-240+(y*.78-x*.05)/z};});
     const timeline=gsap.getTweensOf(scene.cards[0]).map(tween=>tween.parent).find(parent=>parent?.labels?.deal===PACK_RELEASE);
     assert(timeline);timeline.time(1.2,false);
@@ -122,7 +139,8 @@ test('real cards hand off in the current scene plane, keep their parents and end
     timeline.time(2.7,false);assert.equal(scene.reads,9,'card travel has no per-frame DOM measurements');
     motion.finish();await motion.finished;
     assert(scene.pack.attributes.has('data-pack-opened'));assert.equal(scene.pack.visibility,'visible');assert.equal(scene.stage.style.transform,'world-projection');
-    assert(!scene.rig.querySelector('.pack-rainbow-burst'));assert.equal(scene.stack.children.length,0);
+    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
+    assert.equal(scene.stack.children.length,0);
     assert(scene.cards.every(card=>card.parentNode===scene.deck&&card.opacity===1&&card.x===0&&card.y===0));
     assert(scene.deck.hidden);assert.equal(scene.deck.style.visibility,'');assert.equal(scene.deck.style.overflow,'auto');assert.equal(scene.deck.inert,false);assert.equal(scene.screen.x,0);assert.equal(scene.screen.y,0);
     assert.equal(scene.listeners.size,0);assert(scene.observers.every(observer=>!observer.connected));
@@ -167,7 +185,8 @@ test('cancel restores the sealed scene and removes effects without leaving timer
     motion.cancel();await motion.finished;
     assert(!scene.pack.attributes.has('data-pack-opened'));assert.equal(scene.rig.rotationX,45);
     assert.equal(scene.camera.x,0);assert.equal(scene.camera.y,0);assert.equal(scene.camera.scaleX,1);assert.equal(scene.stage.style.transform,'world-projection');
-    assert(!scene.rig.querySelector('.pack-rainbow-burst'));assert.equal(scene.listeners.size,0);
+    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
+    assert.equal(scene.listeners.size,0);
     assert.equal(gsap.getTweensOf([scene.rig,scene.camera,...scene.cards]).length,0);motion.finish();motion.reset();
     assert(!scene.pack.attributes.has('data-pack-opened'));
   }finally{motion.cancel();gsap.ticker.sleep();}
