@@ -1,0 +1,68 @@
+/* About · 03 Experience — a route drawn down the page. White ground, cobalt type, one line. */
+.about-ch.ch-route .ch-panel.rt-stage{--rt-bg:#ffffff;--rt-ink:#3a34ee;height:var(--view-height);min-height:560px;overflow:hidden;background:var(--rt-bg);color:var(--rt-ink);transform-style:flat}
+.rt-hold{height:calc(var(--view-height) * 3.4)}
+.rt-track{position:absolute;left:0;right:0;top:0;will-change:transform}
+.rt-title{position:absolute;left:4vw;top:6vh;margin:0;font:800 clamp(56px,7.4vw,128px)/.86 Syne,Arial,sans-serif;letter-spacing:-.045em;color:var(--rt-ink)}
+.rt-line{position:absolute;left:0;top:0;width:100%;overflow:visible}
+.rt-ahead{fill:none;stroke:var(--rt-ink);stroke-opacity:.45;stroke-width:2;stroke-dasharray:1.5 9;stroke-linecap:round}
+.rt-glow{fill:none;stroke:var(--rt-ink);stroke-opacity:.18;stroke-width:14;stroke-linecap:round}
+.rt-drawn{fill:none;stroke:var(--rt-ink);stroke-width:4;stroke-linecap:round}
+.rt-mark{fill:var(--rt-bg);stroke:var(--rt-ink);stroke-width:2;stroke-opacity:.55;transition:fill .4s,stroke-opacity .4s}.rt-mark.is-reached{fill:var(--rt-ink);stroke-opacity:1}
+.rt-head .halo{fill:var(--rt-ink);fill-opacity:.22}.rt-head .dot{fill:var(--rt-ink)}
+.rt-stops{margin:0;padding:0;list-style:none}
+.rt-stop{position:absolute;width:min(38vw,560px);translate:0 -34%;opacity:.32;transition:opacity .5s,translate .5s}
+.rt-stop.is-left{text-align:right}
+.rt-stop.is-reached{opacity:1;translate:0 -40%}
+.rt-n{display:block;font:400 13px/1 'Courier New',monospace;letter-spacing:.12em;opacity:.7}
+.rt-stop h4{margin:.35em 0 .25em;font:800 clamp(36px,4.6vw,80px)/.92 Syne,Arial,sans-serif;letter-spacing:-.035em}
+.rt-stop p{margin:0;font:500 clamp(15px,1.25vw,20px)/1.45 Syne,Arial,sans-serif;opacity:.85}
+.rt-meta{display:block;margin-top:.7em;font:400 13px/1 'Courier New',monospace;letter-spacing:.08em;opacity:.7}
+.rt-stop[data-todo] h4{opacity:.55}
+
+@media (max-width:700px){.rt-stop{width:62vw}.rt-stop h4{font-size:38px}}
+@media (prefers-reduced-motion:reduce){
+  .rt-hold{display:none}
+  .about-ch.ch-route .ch-panel.rt-stage{height:auto}
+  .rt-track{position:relative;will-change:auto}
+  .rt-stop{opacity:1;transition:none}
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .about-ch.ch-route{padding:0;position:relative}
+  #experience .rt-stage{height:100svh;min-height:0}
+  [data-flow=document] #experience .rt-stage,body:not(.scene-ready) #experience .rt-stage{position:sticky;top:0}
+  .rt-hold{height:300svh}
+}
+@media(prefers-reduced-motion:reduce){
+  #experience .rt-stage{min-height:0;padding:clamp(28px,5vw,80px)}
+  .rt-track,.rt-title,.rt-stop{position:relative;inset:auto;width:auto;translate:none}
+  .rt-stop{margin:2rem 0}.rt-line{display:none}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .rt-stop{width:40%}.rt-stop h4{font-size:clamp(21px,6vw,38px)}
+}
+
+:lang(zh-CN):root {
+  --about-zh-sans: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+}
+:root:lang(zh-CN) :is(.kv-side,.st-big,.st-back,.kv-roles,.pf-facts,.pf-line .v,.rt-title,.rt-stop h4,.rt-stop p,.rt-meta,#contact h2,#contact h3,.contact-note,.contact-list,.closing,.credits) {
+  font-family:var(--about-zh-sans);
+  letter-spacing:normal;
+}
+:root:lang(zh-CN) .kv-side {font-weight:900;line-height:1;text-orientation:upright}
+:root:lang(zh-CN) .kv-script-text {font-family:"STKaiti","KaiTi","Songti SC",serif;font-weight:700}
+:root:lang(zh-CN) .kv-roles {font-size:clamp(10px,.82vw,14px);line-height:1.5}
+:root:lang(zh-CN) .st-big {font-weight:850;line-height:1.02}
+:root:lang(zh-CN) .pf-line .k {font-family:var(--about-zh-sans);letter-spacing:.025em}
+:root:lang(zh-CN) .rt-title {line-height:1.08;font-size:clamp(48px,6.8vw,110px)}
+:root:lang(zh-CN) .rt-stop h4 {line-height:1.14;font-weight:850}
+:root:lang(zh-CN) .rt-stop p {line-height:1.75;text-wrap:pretty}
+:root:lang(zh-CN) .rt-stop p i {font-style:normal}
+:root:lang(zh-CN) .rt-meta {line-height:1.55;font-variant-numeric:tabular-nums}
+:root:lang(zh-CN) #contact-title {line-height:1.14}
+:root:lang(zh-CN) .contact-note,:root:lang(zh-CN) .credits p {line-height:1.7}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  :root:lang(zh-CN) .rt-stop {width:min(45vw,290px)}
+  :root:lang(zh-CN) .rt-stop p {font-size:clamp(14px,3.6vw,17px);line-height:1.58}
+  :root:lang(zh-CN) .rt-meta {font-size:12px}
+}

@@ -1,0 +1,11 @@
+.tube-counter{position:absolute;left:50%;right:auto;bottom:12px;transform:translateX(-50%);z-index:95;width:clamp(220px,26vw,340px);aspect-ratio:2.1;pointer-events:none;isolation:isolate}
+.tube-counter>canvas{display:none}
+.tube-counter-fallback{position:absolute;inset:9% 6% 12%;display:grid;grid-template-columns:repeat(5,1fr);gap:5%;padding:0 4% 10%;align-items:end;perspective:500px}
+.tube-counter-fallback::after{content:'';position:absolute;inset:auto 0 -4%;height:12%;z-index:-1;border:1px solid #b2bac344;border-radius:3px;background:linear-gradient(170deg,#37414b,#151b22 38%,#090d12 43%,#1b242d 88%,#05080c);box-shadow:0 7px 8px #0007,inset 0 1px 1px #e4efff44}
+.tube-counter-fallback>span{position:relative;height:100%;display:grid;place-items:center;padding-top:7%;border:1px solid #dae8e950;border-bottom:5px solid #80623d;border-radius:45% 45% 16% 16%/26% 26% 7% 7%;background:linear-gradient(90deg,#9ebedb0a,#ecfaff35 10%,#b6c7d003 17%,#10151b0a 76%,#ddeeff2a 88%,#95a3aa05);color:#78817c;font:400 clamp(28px,3.1vw,43px)/1 "Courier New",monospace;text-shadow:1px 0 #0009;box-shadow:inset -2px 0 3px #e5f5ff22,inset 2px 0 2px #def1ff44,0 3px 0 #29323c}
+.tube-counter-fallback>span::before{content:'';position:absolute;left:46%;top:-8%;width:8%;height:9%;border:1px solid #dbeeff50;border-radius:70% 50% 20% 20%;background:#dbeeff12}
+.tube-counter[data-lit=true] .tube-counter-fallback>span{color:#ffad44;border-bottom-color:#ffba5b;text-shadow:0 0 2px #ff9d26,0 0 7px #ff5a08,0 0 14px #ff3f0866}
+.tube-counter-ready .tube-counter-fallback{display:none}
+@media(max-width:760px){.tube-counter{right:auto;bottom:12px;width:clamp(200px,62vw,260px)}}
+@media(max-height:560px){.tube-counter{bottom:9px;width:238px}}
+@media(prefers-reduced-motion:reduce){.tube-counter{position:fixed}}

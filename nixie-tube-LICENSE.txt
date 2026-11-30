@@ -1,0 +1,16 @@
+Nixie Tube draft
+Original author: Pan Max
+Author page: https://sketchfab.com/panmax
+Original model: https://sketchfab.com/3d-models/nixie-tube-draft-d56c63d365f6429780f92acc5d45bc20
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+This site uses a modified extract of the user-provided nixie_tube_draft.glb.
+Modifications: selected the first intact tube; removed other display variants and
+the unused image; flattened transforms to a centered, Y-up, +Z-facing tube;
+welded identical vertices and grouped static parts by material; retained all ten
+original digit meshes and their geometry. The site repeats this tube five times
+on a shared base, adds the middle slash, and changes lighting/material emission
+for the current video number. The original file was not modified.
+
+The original author's attribution and license were supplied in the GLB metadata.

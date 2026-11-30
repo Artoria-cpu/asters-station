@@ -1,0 +1,90 @@
+/* The luminous cavity and its reflections are all expressed in the foil's local coordinates. */
+.pack-coordinate-marker{position:absolute;width:0;height:0;visibility:hidden;pointer-events:none}
+.pack-shell{
+  --pouch-empty:0;--tear-span:0;--tear-gap:0;--interior-light:0;
+  --lining:linear-gradient(99deg,#fa849d 0%,#ffbc88 19%,#ffecad 36%,#b8f3c5 51%,#96e1ed 69%,#b7b0ef 87%,#e4b5e7 100%);
+}
+.pack-shell::before,.pack-shell::after{
+  content:'';position:absolute;left:1%;right:1%;pointer-events:none;transform-origin:right center;
+  opacity:var(--interior-light);
+}
+/* The rear lip lifts while the front folds down. The small overlap seals the ends. */
+.pack-shell::before{
+  top:calc(var(--seal-height) - 1px - 8px * var(--tear-gap));height:4px;border-radius:60% 40% 35% 30%;
+  background:linear-gradient(#344941,#d7dfbc 62%,#fff5cb);transform:translateZ(-1px) scaleX(var(--tear-span));
+}
+.pack-shell::after{
+  top:calc(var(--seal-height) - 8px * var(--tear-gap));height:calc(1px + 20px * var(--tear-gap));
+  border-radius:52% 42% 32% 48% / 55% 60% 40% 45%;
+  background:linear-gradient(180deg,#28363191,transparent 35%,#fffde6ba 70%,#fffbe2 87%,#eed7b1b3),var(--lining);
+  box-shadow:0 0 calc(1px + 9px * var(--tear-gap)) #fff4d173;
+  transform:translateZ(1.4px) scaleX(var(--tear-span));
+}
+.pack-stage[data-pack-measuring] .pack-body,.card-pack[data-pack-opened] .pack-body{top:calc(var(--seal-height) + 10px * var(--tear-gap))}
+.pack-stage[data-pack-measuring] .pack-lip,.card-pack[data-pack-opened] .pack-lip{
+  top:calc(var(--seal-height) - 4px + 10px * var(--tear-gap));opacity:var(--interior-light);
+  background:linear-gradient(#fffde8d9,#bbbbba77 52%,#454e5288),var(--lining);
+  transform:translateZ(2px) scaleX(var(--tear-span));transform-origin:right center;
+}
+.pack-foil-spill,.pack-card-spill,.pack-deal-reflection{
+  position:absolute;left:0;right:0;pointer-events:none;background:var(--lining);
+  opacity:calc(var(--interior-light) * var(--tear-gap));mix-blend-mode:screen;
+}
+.pack-body>.pack-foil-spill{
+  position:absolute;top:0;z-index:2;height:calc(5px + 48px * var(--tear-gap));transform:scaleX(var(--tear-span));transform-origin:right top;
+  mask-image:linear-gradient(#000b, #0004 30%,transparent);
+}
+/* A grazing view hides the cavity first. Its reflection still catches the cut foil edge. */
+.pack-body::before{
+  content:'';position:absolute;inset:0 1.3% auto 1.2%;height:calc(1px + 1.4px * var(--tear-gap));
+  background:linear-gradient(#fffde666,transparent),var(--lining);border-radius:50%;
+  opacity:var(--interior-light);transform:translateZ(.45px) scaleX(var(--tear-span));transform-origin:right center;
+  pointer-events:none;
+}
+.pack-insert{overflow:hidden}
+/* The moving cards carry the reflection, but its brightest band stays at the mouth. */
+.pack-card-spill{
+  z-index:2;top:calc(var(--card-rise,0px) - 16px + 10px * var(--tear-gap));
+  height:calc(12px + 108px * var(--tear-gap));transform:translateY(-88%);
+  mask-image:linear-gradient(transparent,#0002 18%,#0008 58%,#000c 82%,#000 88%,#0003);
+}
+.pack-deal-reflection{
+  inset:0;z-index:3;border-radius:inherit;opacity:0;background:linear-gradient(115deg,#ffcea2,#acdfcb 49%,#bcb4ec);
+  mask-image:linear-gradient(24deg,#0009,transparent 72%);
+}
+.card-pack[data-pack-opened] .pack-shell{--pouch-empty:1;--tear-span:1;--tear-gap:.4;--interior-light:.4;transform:rotateX(42deg) rotateY(-16deg)}
+.card-pack[data-pack-opened] .pack-tear,.card-pack[data-pack-opened] .pack-card-stack{visibility:hidden}
+.card-pack[data-pack-opened] .pack-body{transform-origin:50% 0%;transform:translateZ(9px) rotateX(2deg)}
+
+.pack-detail-media{display:contents}
+.pack-focus[data-detail-kind="project"] .pack-focus-bar{
+  position:sticky;top:0;align-items:flex-start;background:#112655;
+}
+.pack-focus[data-detail-kind="project"] #card-detail-title{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.pack-focus[data-detail-kind="project"] .pack-detail{
+  flex:none;display:grid;align-items:start;gap:clamp(22px,3.3vw,54px);padding-bottom:36px;
+}
+.pack-focus[data-detail-kind="project"] .pack-detail-media{display:grid;gap:10px;min-width:0}
+.pack-focus[data-detail-kind="project"] #card-detail-video{margin:0;max-height:70svh}
+#project-cover{width:100%;max-height:65svh;object-fit:contain;object-position:left top}
+#project-info{min-width:0;max-width:68ch;font:400 clamp(17px,1.4vw,20px)/1.55 Barlow,Arial,sans-serif}
+#project-description p{margin:0 0 1em;white-space:pre-line;overflow-wrap:anywhere}
+#project-link{
+  display:inline-flex;align-items:center;gap:.65em;min-height:44px;max-width:100%;padding:4px 0;
+  color:#eaf59b;font-weight:600;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere;
+}
+#project-link::after{content:"↗";font-family:Arial,sans-serif}
+#project-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:840px){
+  .pack-focus[data-detail-kind="project"] .pack-detail:has(.pack-detail-media:not([hidden])):has(#project-info:not([hidden])){
+    grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);
+  }
+}
+@media(max-width:600px){
+  .pack-focus[data-detail-kind="project"] .pack-focus-bar{gap:12px;align-items:center}
+  .pack-focus[data-detail-kind="project"] #close-work{font-size:14px;padding:6px 9px}
+  .pack-focus[data-detail-kind="project"] #project-cover{max-height:44svh}
+}
+
+#project-description a{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+#project-link:not([hidden]) + #project-description:not(:empty){margin-top:1em}

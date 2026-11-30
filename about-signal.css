@@ -1,0 +1,153 @@
+/* About · Name. A dark key visual that bleeds into the page instead of sitting in a box:
+   the black ground dissolves into the paper at its top and bottom, the paint drips run out of it,
+   tracking boxes fly in from outside it.
+   back  — black, grey screenshots, ASCII shading, dot fields, geometry, prototype stamps, a holographic foil sheen;
+   mid   — HUD rings, a long row of moons;
+   paint — a wet brush stroke; the paint over ASTER runs down, the white letters stand up; a ribbon weaves through them;
+   front — tracking boxes, light streaks, out-of-focus crosses. "ABOUT ME" fills the right edge and runs off it. */
+@font-face{font-family:Anton;src:url('./fonts/anton-400.woff2') format('woff2');font-weight:400;font-display:swap}
+.about-ch.ch-name{--st-h:clamp(46px,4.4vw,64px);--strip-outset:calc(var(--st-h)*.78);background:#fff;min-height:0;overflow-x:clip;padding-block:var(--strip-outset)}
+.about-ch.ch-name .ch-panel{height:min(clamp(440px,66svh,660px),calc(100svh - 2 * var(--strip-outset) - 12px));min-height:0;background:transparent;overflow:visible}
+.kv{--paint:#3541f4;--ink:#f3f5ff;position:absolute;inset:0;overflow:visible;isolation:isolate;color:var(--ink);font-family:Arial,Helvetica,sans-serif;cursor:crosshair}
+
+/* The ground carries everything that stays inside the frame; its long edges dissolve into the page.
+   The dissolve is a static page-coloured grain laid over the edges (not a CSS mask on the animated ground:
+   masking a subtree that repaints every frame flickers on some GPUs). */
+.kv-ground{position:absolute;inset:0;z-index:0;overflow:hidden;background:#030305;pointer-events:none}
+.kv-ground::after{content:'';position:absolute;inset:-1px;z-index:5;pointer-events:none;background:url('./about/edge-dissolve.webp') center/100% 100% no-repeat}
+.kv-back,.kv-mid,.kv-front{position:absolute;inset:0;pointer-events:none;translate:0 var(--sy,0px)}
+.kv-back{z-index:0}.kv-mid{z-index:1}
+
+/* back */
+.kv-footage{position:absolute;left:-6%;right:-6%;top:-24%;bottom:-24%;background:url('./about/footage-bw.webp') center/cover no-repeat;opacity:.6;filter:grayscale(1) contrast(1.1)}
+.kv-ascii{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.75}
+.kv-dotfield{position:absolute;background:radial-gradient(circle,#9a9cab 1.2px,transparent 1.7px) 0 0/7px 7px;opacity:.55}
+.kv-dotfield.d-1{left:3%;top:16%;width:13%;aspect-ratio:1;border-radius:50%}
+.kv-dotfield.d-2{right:22%;bottom:14%;width:13%;height:20%;background-size:5px 5px}
+.kv-dotfield.d-3{left:41%;top:12%;width:20%;height:4%;background-size:9px 9px}
+.kv-geo{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kv-geo *{fill:none;stroke:#c8cad6;stroke-width:1;opacity:.38;vector-effect:non-scaling-stroke}
+.kv-geo .dash{stroke-dasharray:4 6}.kv-geo .fill{fill:#c8cad6;opacity:.6}.kv-geo .reg{stroke:#fff;opacity:.6;stroke-width:1.4}
+.kv-proto{position:absolute;border:1px dashed #a6a8b666;background:linear-gradient(to top right,transparent calc(50% - .6px),#a6a8b640 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),#a6a8b640 50%,transparent calc(50% + .6px))}
+.kv-proto span{position:absolute;left:6px;top:6px;font:400 9px/1 'Courier New',monospace;letter-spacing:.14em;color:#b9bbc8}
+.kv-proto.p-1{left:21%;top:60%;width:10%;height:24%}
+.kv-proto.p-2{right:15%;top:16%;width:14%;height:18%}
+.kv-stamp{position:absolute;overflow:visible}
+.kv-stamp circle{fill:none;stroke:currentColor;stroke-width:3}
+.kv-stamp text{fill:currentColor;font:700 15px/1 'Courier New',monospace;letter-spacing:.18em}
+.kv-stamp text.big{font:800 46px/1 Syne,Arial,sans-serif;letter-spacing:0}
+.kv-stamp.s-1{left:29%;top:11%;width:9.5%;color:#7d89ff;opacity:.6;rotate:-12deg}
+.kv-stamp.s-2{right:27%;bottom:12%;width:8.5%;color:#d8dae6;opacity:.32;rotate:9deg}
+/* Holographic foil: an iridescent sweep through fine diffraction lines; it shifts with the pointer. */
+.kv-holo{position:absolute;inset:-8%;opacity:.12;
+  background:linear-gradient(115deg,#ff7ad9 0%,#ffd36e 14%,#7affd6 28%,#79a0ff 42%,#c77bff 56%,#ff7ad9 70%,#ffd36e 84%,#7affd6 100%) var(--hx,50%) var(--hy,50%)/260% 260%;
+  -webkit-mask:repeating-linear-gradient(62deg,#000 0 1px,#0006 1px 2px,transparent 2px 4px),radial-gradient(ellipse at var(--hx,50%) var(--hy,50%),#000 0,#0009 45%,#0003 80%);-webkit-mask-composite:source-in;
+  mask:repeating-linear-gradient(62deg,#000 0 1px,#0006 1px 2px,transparent 2px 4px),radial-gradient(ellipse at var(--hx,50%) var(--hy,50%),#000 0,#0009 45%,#0003 80%);mask-composite:intersect}
+
+/* mid */
+.kv-hud{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kv-hud *{vector-effect:non-scaling-stroke}
+.kv-hud .ring{fill:none;stroke:#fff;stroke-width:1;opacity:.34}.kv-hud .ring.faint{opacity:.18}
+.kv-hud .ticks{fill:none;stroke:#fff;stroke-width:1.2;opacity:.5}
+.kv-hud .band{fill:none;stroke:#8c8e9c;stroke-width:40;opacity:.28;stroke-dasharray:2 7}
+.kv-moons{position:absolute;left:2%;right:7%;top:17%;display:flex;justify-content:space-between;gap:clamp(6px,.8vw,13px)}
+.kv-moon{width:clamp(22px,2.3vw,38px);aspect-ratio:1;border-radius:50%;--phase:.42;background:radial-gradient(circle at 30% 35%,#fff,#9a9caa 72%);
+  -webkit-mask:radial-gradient(circle at calc(50% + var(--phase)*100%) 50%,transparent 49%,#000 50.5%);mask:radial-gradient(circle at calc(50% + var(--phase)*100%) 50%,transparent 49%,#000 50.5%);opacity:.85}
+
+.kv-vignette{position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,#000 0,#000000d0 6%,#0000 28%,#0000 72%,#000000d0 94%,#000 100%)}
+.kv-code{position:absolute;left:50%;bottom:15%;translate:-50% 0;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:6px;font:500 11px/1 'Courier New',monospace;letter-spacing:.06em;color:var(--ink)}
+.kv-bars{display:block;width:clamp(120px,11vw,180px);height:20px;color:var(--ink)}
+.kv-side{position:absolute;right:0;top:50%;translate:20% -50%;z-index:6;margin:0;writing-mode:vertical-rl;font:400 var(--side-size,120px)/.82 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:.01em;color:var(--ink);white-space:nowrap;scale:1 1.55}
+.kv-roles{position:absolute;left:3%;bottom:10%;z-index:6;margin:0;font:400 10px/1.3 'Courier New',monospace;letter-spacing:.2em;text-transform:uppercase;color:#9fa2b2;white-space:nowrap;pointer-events:none}
+
+/* The paint: base stroke (wet), the ribbon behind, the letters, the running paint (wet, goo), the ribbon in front. */
+.kv-paint{position:absolute;left:5%;right:10%;top:20%;height:54%;margin:0;z-index:2;pointer-events:none;
+  --sweep:1;-webkit-mask:linear-gradient(90deg,#000 calc(var(--sweep)*130% - 30%),transparent calc(var(--sweep)*130% - 4%));mask:linear-gradient(90deg,#000 calc(var(--sweep)*130% - 30%),transparent calc(var(--sweep)*130% - 4%))}
+.kv-paint.is-done{-webkit-mask:none;mask:none}
+.kv-wet-base,.kv-wet-top{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.kv-ribbon{position:absolute;overflow:visible}
+.kv-ribbon .rib{fill:#ff6a1f}
+.kv-ribbon{filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.kv-letters{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;perspective:820px;font:800 clamp(86px,10.2vw,190px)/1 Syne,Arial,sans-serif;letter-spacing:-.035em;color:#f4f6ff;padding-bottom:.04em}
+/* Glass letters: each letter is clipped to its glyph (JS); inside it, black, the pointer's light, a frosted tint and a rim. */
+.kv-letters span{display:inline-block;position:relative;transform-origin:50% 86%;color:transparent}
+.kv-letters .kv-rim{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.kv-letters .kv-rim text{fill:#fff}
+.kv-letters .kv-base{display:inline-block;width:0;height:0;vertical-align:baseline}
+.kv-glyphs{position:absolute;width:0;height:0;overflow:hidden}
+/* Light behind the glass: two beam fans, screened over the paint, centred on the name. */
+.kv-script-text{font-family:'DM Serif Display',Georgia,serif;font-style:italic;fill:#ff7a2c;letter-spacing:.01em}
+
+/* front */
+.kv-front{z-index:7}
+.kv-streak{position:absolute;height:4px;border-radius:4px;filter:blur(1.3px);rotate:-9deg;background:linear-gradient(90deg,transparent,#ff6fb5 18%,#ffe874 38%,#6dffd6 58%,#6f8dff 78%,transparent)}
+.kv-streak.s-1{left:15%;top:78%;width:16%}.kv-streak.s-2{left:62%;top:73%;width:12%;height:3px}.kv-streak.s-3{left:38%;top:16%;width:9%;height:2px;rotate:14deg}
+.kv-cross{position:absolute;overflow:visible;filter:blur(1.4px)}.kv-cross path{stroke:#fff;stroke-width:2.4;fill:none}
+.kv-cross.c-1{left:22%;bottom:4%;width:6%}.kv-cross.c-2{right:17%;top:8%;width:4%;filter:blur(3px)}
+.kv-boxes{position:absolute;inset:0}
+.kv-box{position:absolute;border:1.6px solid #fff;box-shadow:0 0 0 1px #3541f455,0 0 18px #3541f433}
+.kv-box b{position:absolute;left:-1.6px;bottom:100%;background:#fff;color:#0b0b12;font:400 11px/1 Arial,sans-serif;padding:3px 6px 2px;white-space:nowrap}
+.kv-box.lock{border-width:2px;border-color:#ff3a2c;box-shadow:0 0 14px #ff3a2c88}.kv-box.lock b{background:#ff3a2c;color:#fff}
+.kv-box.cursor{border-style:dashed}
+.kv-box.flip b{left:auto;right:-1.6px}
+
+@media(max-width:760px){
+  .about-ch.ch-name .ch-panel{height:min(78svh,620px,calc(100svh - 2 * var(--strip-outset) - 12px))}
+  .kv-paint{left:-6%;right:-4%;top:28%;height:36%}.kv-letters{inset-inline:8% 23.5%;font-size:13vw}
+  .kv-roles{white-space:normal;right:14%;line-height:1.7}
+  .kv-proto,.kv-stamp.s-2,.kv-dotfield.d-2{display:none}.kv-script-text{font-family:'DM Serif Display',Georgia,serif;font-style:italic;fill:#ff7a2c;letter-spacing:.01em}
+}
+@media(prefers-reduced-motion:reduce){.kv-paint{-webkit-mask:none;mask:none}}
+
+/* Info strips above and below the banner: cobalt print on the page colour, always running. */
+.kv-strip{--cob:#2f3cff;position:absolute;left:0;right:0;z-index:1;pointer-events:none;color:var(--cob);background:#dedbd2;overflow-x:clip;overflow-y:visible;font-family:Arial,Helvetica,sans-serif}
+.kv-strip.s-top{top:calc(-1 * var(--strip-outset))}.kv-strip.s-bottom{bottom:calc(-1 * var(--strip-outset))}
+.st-dash{height:13px;overflow:hidden;white-space:nowrap;font:700 11px/13px 'Courier New',monospace;letter-spacing:.12em;opacity:.8}
+.st-dash span{display:inline-block;padding-right:.6em}
+.st-loop{display:flex;width:max-content}
+.st-row{position:relative;z-index:1;height:var(--st-h);overflow:hidden;border-block:1px solid #2f3cff26}
+/* Three depths: ghost words behind (slow, faint, soft), the printed row, stickers in front (fast, lifted, overlapping the edges). */
+.st-back,.st-front{position:absolute;left:0;height:var(--st-h);pointer-events:none;translate:0 var(--sy,0px)}
+.s-top .st-back,.s-top .st-front{top:13px}.s-bottom .st-back,.s-bottom .st-front{top:0}
+.st-back{right:0;z-index:0;overflow:hidden}
+.st-back span{display:inline-block;padding-right:.4em;font:800 calc(var(--st-h)*1.5)/1 Syne,Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:#2f3cff0d;-webkit-text-stroke:1px #2f3cff2e;translate:0 -14%}
+.st-front{z-index:3}
+.st-front-set{display:flex;align-items:center;gap:clamp(150px,17vw,300px);padding-right:clamp(150px,17vw,300px);height:var(--st-h)}
+.sk{display:inline-flex;align-items:center;gap:6px;rotate:var(--r,0deg);translate:0 var(--dy,0);box-shadow:0 10px 18px -8px #0e124d80,0 2px 0 #0e124d1f;white-space:nowrap}
+.sk-orange{padding:7px 10px;background:#ff6a1f;color:#fff4ea;font:700 12px/1 'Courier New',monospace;letter-spacing:.08em}
+.sk-card{padding:7px 9px;background:#f7f6f1;border:1px solid #2f3cff33;color:var(--cob);font:700 9px/1 'Courier New',monospace}
+.sk-card small{font:inherit}.sk-card i{display:block;width:58px;height:6px;background:linear-gradient(90deg,var(--cob) calc(var(--v)*100%),#2f3cff22 0)}
+.sk-tag{padding:6px 9px;background:var(--cob);color:#dedbd2;font:700 11px/1 'Courier New',monospace;letter-spacing:.06em}
+.sk-ink{box-shadow:none}
+.sk-pix{width:calc(var(--st-h)*.5);fill:var(--cob)}.sk-cur{height:calc(var(--st-h)*.5);fill:#fff;stroke:var(--cob);stroke-width:1.3;stroke-linejoin:round}
+.st-track{display:flex;width:max-content;height:100%}
+.st-set{display:flex;align-items:center;gap:clamp(16px,2vw,34px);padding-right:clamp(16px,2vw,34px);height:100%;white-space:nowrap}
+.st-tag{display:flex;align-items:center;justify-content:center;height:86%;padding:0 3px;background:var(--cob);color:#dedbd2;font:700 8px/1 'Courier New',monospace;letter-spacing:.1em;writing-mode:vertical-rl;rotate:180deg}
+.st-big{position:relative;display:flex;flex-direction:column;align-self:flex-start;padding-top:calc(var(--st-h)*.06);font:700 calc(var(--st-h)*.78)/.84 Syne,Arial,sans-serif;letter-spacing:-.03em}
+.st-big i{font-style:normal}
+.st-script{position:absolute;left:28%;bottom:4%;font:400 calc(var(--st-h)*.5)/1 'DM Serif Display',Georgia,serif;font-style:italic;color:#dedbd2;-webkit-text-stroke:1px var(--cob);rotate:-6deg;letter-spacing:.04em}
+.st-dots{display:grid;grid-template-columns:repeat(2,auto);gap:4px}
+.st-dots i{width:calc(var(--st-h)*.24);aspect-ratio:1;border-radius:50%;background:#b9b7c4}.st-dots i:first-child{grid-column:span 2;justify-self:center}
+.st-so{display:flex;align-items:flex-end;gap:6px;font:400 calc(var(--st-h)*.42)/1 Arial,sans-serif}
+.st-line{display:block;width:clamp(60px,6vw,110px);height:2px;margin-bottom:6px;background:var(--cob);box-shadow:-3px 0 0 1px var(--cob)}
+.st-check{display:grid;grid-template-columns:repeat(8,calc(var(--st-h)*.15));grid-auto-rows:calc(var(--st-h)*.15)}
+.st-check i{background:var(--cob)}.st-check i:nth-child(odd){opacity:.12}
+.st-ghost{font:700 calc(var(--st-h)*.72)/1 Syne,Arial,sans-serif;letter-spacing:-.02em;color:#c3c1cb}
+.st-ghost b{display:inline-block;color:var(--cob);font-weight:400}
+.st-note{font:400 10px/1.25 Arial,sans-serif;letter-spacing:.02em;color:#6b72d8}.st-note b{font:700 10px 'Courier New',monospace;color:var(--cob)}
+.st-o{display:inline-block;width:8px;height:8px;border:1px solid currentColor;border-radius:50%}
+.st-piece{height:calc(var(--st-h)*.62);fill:var(--cob);overflow:visible}
+.st-cycle{height:calc(var(--st-h)*.62);fill:none;stroke:#b9b7c4;stroke-width:2.6;stroke-linecap:square}
+.st-card{padding:6px 9px;background:var(--cob);color:#dedbd2;font:400 10px/1.25 Arial,sans-serif}.st-card b{font-size:15px}
+.st-code{display:flex;flex-direction:column;gap:3px;font:700 9px 'Courier New',monospace}.st-code small{font:inherit}
+.st-bar{display:block;width:clamp(110px,10vw,170px);height:calc(var(--st-h)*.36)}
+.st-star{height:calc(var(--st-h)*.6);stroke:var(--cob);stroke-width:4;fill:none;overflow:visible}
+.st-pill{padding:4px 12px;border:2px solid var(--cob);border-radius:99px;font:700 calc(var(--st-h)*.24)/1 'Yu Gothic','Hiragino Sans','Noto Sans CJK JP','Noto Sans JP',sans-serif}
+@media(max-width:700px){.about-ch.ch-name{--st-h:40px}.st-note,.st-card{font-size:8px}}
+
+.kv-glass-rib{fill:#ff6a1f}
+
+.kv-back,.kv-mid,.kv-front,.kv-wet-base,.kv-wet-top,.kv-ribbon,.kv-letters,.kv-strip,.kv-side,.kv-boxes{will-change:transform}
+
+/* Full bleed: the About pages cover the camera's 14px side padding, so no paper shows at either edge. */
+.scene-ready :is(#about,#experience){margin-inline:-14px}

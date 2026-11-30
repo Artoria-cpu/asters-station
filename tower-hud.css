@@ -1,0 +1,340 @@
+/* Games tower HUD — drawn around the 3D stack in the language of the rest of the site:
+   cobalt tags and barcodes from the info strips, radial rays from the poster, tracking labels from the
+   crowd, cut corners and depth readouts from stage-select screens. Paper, ink, cobalt, one orange. */
+#game-tower.has-hud {--hud-ink:#1c2230;--hud-mute:#5c6272;--hud-line:#1649ff47;--hud-paper:var(--page-paper,#dedbd3);--hud-orange:#ff6a1f;--hud-mono:'Courier New',monospace}
+
+/* ── background: see the composition block at the end ── */
+
+/* ── UI, set as a constructivist plate: heavy black rules, solid cobalt blocks, hard offset shadows,
+   one orange accent. Type contrast does the hierarchy: Anton numerals, Syne names, mono labels. ── */
+
+/* left: readout */
+#game-tower .hud-head {display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:0 10px 0 0;max-width:260px;height:28px;background:var(--hud-ink);color:var(--hud-paper);white-space:nowrap}
+#game-tower .hud-tag {align-self:stretch;display:flex;align-items:center;padding:0 9px;background:var(--tower-accent);color:#fff;font:700 10px/1 var(--hud-mono);letter-spacing:.18em}
+#game-tower .hud-head .hud-bars {width:34px;color:var(--hud-paper);opacity:.8}
+#game-tower .hud-code {margin-left:auto;font:700 12px/1 var(--hud-mono);letter-spacing:.12em;color:#9aa0b2}
+#game-tower .hud-code b {color:var(--hud-paper)}
+#game-tower .hud-dot {width:10px;height:10px;background:var(--hud-orange)}
+#game-tower.has-hud .tower-kicker {display:none}
+#game-tower.has-hud .tower-counter {position:relative;margin:0;display:flex;align-items:stretch;gap:0;width:max-content;max-width:100%;
+  background:var(--tower-accent);box-shadow:10px 10px 0 var(--hud-ink)}
+#game-tower.has-hud .tower-counter strong {position:relative;isolation:isolate;padding:.08em .1em 0 .06em;color:var(--hud-paper);line-height:.84}
+#game-tower.has-hud .tower-counter strong::before {content:none}
+#game-tower.has-hud .tower-counter > span * {color:inherit}
+/* "/ 23" stands on the block's bottom edge */
+#game-tower.has-hud .tower-counter > span {align-self:flex-end;margin:0;padding:0 .42em .04em .08em;background:none;border:0;border-radius:0;color:#fff;
+  font:400 clamp(30px,2.7vw,52px)/.78 Anton,Impact,sans-serif;letter-spacing:.01em;white-space:nowrap}
+#game-tower.has-hud .tower-index h3 {position:relative;width:max-content;margin:30px 0 0;padding:10px 0 16px;background:none;box-shadow:none;max-width:9ch;font-size:clamp(40px,3.7vw,72px);font-weight:700;line-height:.95;color:var(--hud-ink);
+  overflow-wrap:normal;hyphens:manual;text-wrap:balance}
+#game-tower.has-hud .tower-index h3::after {content:"";position:absolute;left:0;bottom:0;width:min(100%,260px);height:6px;background:linear-gradient(90deg,var(--hud-ink) 70%,var(--tower-accent) 70% 88%,var(--hud-orange) 88%)}
+
+/* left: the depth gauge is a solid black column */
+#game-tower.has-hud .tower-nav {position:relative;gap:0;padding:0;background:var(--hud-ink);border:0;box-shadow:8px 8px 0 var(--tower-accent)}
+#game-tower.has-hud .tower-nav button {height:clamp(44px,3.2vw,54px);border:0;border-radius:0;background:var(--hud-paper);color:var(--hud-ink);font:400 26px/1 Anton,Impact,sans-serif;box-shadow:inset 0 0 0 2px var(--hud-ink)}
+#game-tower.has-hud .tower-nav button:disabled {opacity:1;color:#b9b6ad}
+@media(hover:hover){#game-tower.has-hud .tower-nav button:enabled:hover {background:var(--hud-orange);color:#fff}}
+#game-tower .hud-rail {position:relative;display:block;padding-block:12px}
+#game-tower .hud-scale {position:absolute;inset:17px 0;pointer-events:none}
+#game-tower .hud-scale i {position:absolute;left:50%;top:calc(var(--at) * 100%);width:9px;height:1.5px;translate:-50% -50%;background:var(--hud-paper);opacity:.5}
+#game-tower .hud-scale i.major {width:24px;opacity:1}
+#game-tower.has-hud .tower-range {position:relative;z-index:1}
+#game-tower.has-hud .tower-range::-webkit-slider-runnable-track {width:2px;background:#ffffff40}
+#game-tower.has-hud .tower-range::-webkit-slider-thumb {width:36px;height:12px;margin-left:-17px;border-radius:0;background:var(--hud-orange);box-shadow:none}
+#game-tower.has-hud .tower-range::-moz-range-track {width:2px;background:#ffffff40}
+#game-tower.has-hud .tower-range::-moz-range-thumb {width:36px;height:12px;border:0;border-radius:0;background:var(--hud-orange)}
+#game-tower.has-hud .tower-range:focus-visible {outline:2px solid var(--hud-orange);outline-offset:2px}
+
+/* right: monitor */
+#game-tower .hud-strip {position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:8px 0 7px;border-top:6px solid var(--hud-ink);
+  background:var(--hud-paper);font:700 11px/1 var(--hud-mono);letter-spacing:.12em;color:var(--hud-ink)}
+#game-tower .hud-rec {display:flex;align-items:center;gap:6px;color:var(--hud-orange)}
+#game-tower .hud-rec i {width:9px;height:9px;background:currentColor;animation:hud-blink 1.6s steps(2,jump-none) infinite}
+#game-tower .hud-time {color:var(--hud-mute);font-variant-numeric:tabular-nums}
+@keyframes hud-blink {50%{opacity:.2}}
+#game-tower.has-hud .tower-preview {position:relative;overflow:visible;border:0;background:var(--hud-ink);box-shadow:12px 12px 0 var(--tower-accent);outline:2px solid var(--hud-ink)}
+#game-tower.has-hud .tower-preview img {filter:saturate(.9) contrast(1.05)}
+#game-tower.has-hud .tower-preview > span {position:relative;padding:15px 16px 14px;background:var(--hud-ink);color:var(--hud-paper);font:400 clamp(20px,1.7vw,28px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+#game-tower.has-hud .tower-preview > span b {display:grid;place-items:center;width:34px;height:34px;margin:-6px -6px -6px 0;background:var(--hud-orange);color:#fff;font:700 18px/1 Arial,sans-serif}
+#game-tower .hud-frame,#game-tower .hud-scan,#game-tower .hud-play {position:absolute;left:0;top:0;width:100%;aspect-ratio:16/10;pointer-events:none}
+#game-tower .hud-frame {--c:#fff;background:
+  linear-gradient(var(--c),var(--c)) 12px 12px/16px 2px,linear-gradient(var(--c),var(--c)) 12px 12px/2px 16px,
+  linear-gradient(var(--c),var(--c)) right 12px bottom 12px/16px 2px,linear-gradient(var(--c),var(--c)) right 12px bottom 12px/2px 16px;background-repeat:no-repeat}
+#game-tower .hud-scan {background:repeating-linear-gradient(0deg,transparent 0 2px,#0a0d1a26 2px 3px)}
+#game-tower .hud-chip {position:absolute;left:34px;top:11px;padding:3px 5px 2px;background:var(--hud-ink);color:#fff;font:700 9px/1 var(--hud-mono);letter-spacing:.16em;pointer-events:none}
+#game-tower .hud-play {display:grid;place-items:center}
+#game-tower .hud-play::before {content:"";width:52px;height:52px;background:var(--hud-orange);clip-path:polygon(0 0,100% 50%,0 100%);transition:scale .25s ease;translate:6px 0}
+#game-tower .hud-play::after {display:none}
+@media(hover:hover){#game-tower.has-hud .tower-preview:hover .hud-play::before {scale:1.15}}
+#game-tower .hud-ribbon {position:absolute;right:-12px;top:22px;padding:6px 26px 5px 14px;background:var(--tower-accent);color:#fff;font:700 10px/1 var(--hud-mono);letter-spacing:.2em;
+  rotate:0deg;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 50%,100% 100%,0 100%);pointer-events:none}
+#game-tower.has-hud .tower-preview:focus-visible {outline:3px solid var(--hud-orange)}
+#game-tower .hud-nosignal {display:none;position:relative;aspect-ratio:16/10.6;place-content:center;justify-items:center;gap:8px;color:var(--hud-ink);
+  background:repeating-linear-gradient(-45deg,#1c22301c 0 3px,transparent 3px 12px),var(--hud-paper);outline:2px solid var(--hud-ink);box-shadow:12px 12px 0 var(--hud-ink)}
+#game-tower[data-hud-empty] .hud-nosignal {display:grid}
+#game-tower .hud-nosignal b {padding:7px 12px 6px;background:var(--hud-ink);color:var(--hud-paper);font:700 14px/1 var(--hud-mono);letter-spacing:.24em}
+#game-tower .hud-nosignal span {font:700 11px/1 var(--hud-mono);letter-spacing:.14em;color:var(--hud-mute)}
+#game-tower .hud-nosignal span i {font-style:normal;color:var(--hud-ink)}
+
+#game-tower.has-hud .tower-select {position:relative;margin-top:14px;justify-content:flex-start;gap:12px;border:0;background:var(--tower-accent);color:#fff;min-height:54px;
+  font:400 clamp(19px,1.55vw,26px)/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+#game-tower.has-hud .tower-select::before {content:"";width:14px;height:14px;background:var(--hud-paper);flex:none}
+#game-tower.has-hud .tower-select::after {content:"";position:absolute;right:0;top:0;border-top:14px solid var(--hud-paper);border-left:14px solid transparent}
+#game-tower.has-hud .tower-select > span {margin-left:auto;font:700 18px/1 Arial,sans-serif}
+#game-tower.has-hud .tower-select[aria-pressed=true] {background:var(--hud-ink)}
+#game-tower.has-hud .tower-select[aria-pressed=true]::before {background:var(--hud-orange)}
+@media(hover:hover){#game-tower.has-hud .tower-select:hover {background:var(--hud-ink);color:var(--hud-paper)}}
+#game-tower.has-hud .tower-cue {position:relative;background:var(--hud-paper);margin:4px 0 0;padding-top:10px;border-top:2px solid var(--hud-ink);color:var(--hud-mute);font-size:12px;letter-spacing:.04em}
+
+/* ── the way on to the card pack ── */
+#game-tower.has-hud .tower-continue {gap:14px;padding:0 0 0 16px;min-height:46px;border:0;background:var(--hud-ink);color:var(--hud-paper);text-decoration:none;
+  font:700 12px/1 var(--hud-mono);letter-spacing:.14em;text-transform:uppercase;box-shadow:8px 8px 0 var(--hud-orange)}
+#game-tower.has-hud .tower-continue::after {content:"→";align-self:stretch;display:grid;place-items:center;width:46px;background:var(--tower-accent);color:#fff;font:700 18px/1 Arial,sans-serif}
+#game-tower.has-hud .tower-continue:is(:hover,:focus-visible) {background:var(--tower-accent)}
+
+/* ── small screens: keep the controls, drop most of the furniture ── */
+@media(max-width:760px),(max-width:960px) and (orientation:portrait){
+  #game-tower :is(.hud-strip,.hud-frame,.hud-chip,.hud-play,.hud-ribbon) {display:none}
+  #game-tower.has-hud .tower-preview {box-shadow:6px 6px 0 var(--tower-accent)}
+  #game-tower.has-hud .tower-preview > span {padding:8px 10px;font-size:16px}
+  #game-tower.has-hud .tower-preview > span b {width:26px;height:26px;margin:-4px -4px -4px 0;font-size:14px}
+  #game-tower.has-hud .tower-select {margin-top:0;min-height:44px;font-size:16px}
+  #game-tower.has-hud .tower-counter {box-shadow:6px 6px 0 var(--hud-ink)}
+  #game-tower.has-hud .tower-counter > span {font-size:20px}
+  #game-tower.has-hud .tower-index h3 {padding:4px 0 8px}
+  #game-tower .hud-head {width:100%;margin:0}
+  #game-tower.has-hud .tower-counter {margin:0}
+  #game-tower.has-hud .tower-counter > span {margin-bottom:.3em;padding:3px 7px;font-size:11px}
+  #game-tower.has-hud .tower-index h3 {margin:0;max-width:none;font-size:clamp(21px,5.25vw,38px)}
+  #game-tower.has-hud .tower-nav {padding:5px 3px}
+  #game-tower.has-hud .tower-nav button {width:38px;height:38px;font-size:18px}
+  #game-tower .hud-nosignal {aspect-ratio:auto;min-height:46px;grid-auto-flow:column;gap:10px}
+  #game-tower .hud-nosignal b {font-size:11px;padding:4px 6px}
+  #game-tower.has-hud .tower-select::before {display:none}
+}
+@media(prefers-reduced-motion:reduce){#game-tower .hud-deco{transition:none}#game-tower .hud-rec i{animation:none}}
+
+/* ── columns run the full height of the screen ── */
+@media(min-width:761px) and (orientation:landscape),(min-width:961px){
+  #game-tower.has-hud {--nav-x:clamp(12px,1.1vw,22px);--nav-w:clamp(42px,3.2vw,56px);--hud-indent:calc(var(--nav-x) + var(--nav-w) + clamp(20px,2vw,36px) - var(--hud-gutter,0px));--hud-edge:clamp(16px,1.8vw,34px)}
+  #game-tower.has-hud .tower-index {position:static;align-self:stretch;align-items:stretch;left:auto;margin-left:var(--hud-indent);width:calc(100% - var(--hud-indent));
+    grid-template-columns:minmax(0,1fr);padding-block:clamp(84px,12svh,128px) clamp(96px,14svh,150px);box-sizing:border-box}
+  #game-tower.has-hud .tower-readout {grid-column:1}
+  /* the depth gauge runs down the left edge of the screen */
+  #game-tower.has-hud .tower-nav {position:absolute;z-index:3;left:calc(var(--nav-x) - var(--hud-gutter,0px));right:auto;top:clamp(84px,12svh,128px);bottom:clamp(40px,7svh,80px);width:var(--nav-w);justify-content:space-between}
+  #game-tower.has-hud .hud-rail {display:flex;justify-content:center}
+  #game-tower.has-hud .tower-range {height:max(150px,calc(var(--tower-span) - clamp(84px,12svh,128px) - clamp(40px,7svh,80px) - 2 * clamp(44px,3.2vw,54px) - 30px))}
+  #game-tower.has-hud .tower-readout {display:flex;flex-direction:column;min-height:0}
+  #game-tower.has-hud .tower-counter strong {font-size:clamp(110px,11vw,210px)}
+  #game-tower.has-hud .tower-index h3 {font-size:clamp(40px,3.7vw,72px);margin-top:auto}
+  /* the right side is the detail column and reaches the right edge */
+  #game-tower.has-hud .tower-side {align-self:stretch;align-content:center;right:calc(var(--hud-edge) - var(--hud-gutter,0px));
+    width:min(calc(100% + var(--hud-gutter,0px) - var(--hud-edge) - 8px),440px);justify-self:end;
+    padding-block:clamp(84px,12svh,128px) clamp(96px,14svh,150px);box-sizing:border-box}
+  #game-tower.has-hud .tower-continue {left:var(--hud-indent);right:auto;bottom:clamp(40px,7svh,80px)}
+}
+
+/* ── background: the curled sheet stays as it is; under the stack, a square grid laid back as a floor
+   with the stack's shadow on it. ── */
+#game-tower .hud-deco {position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .8s ease}
+#game-tower:is([data-ready],[data-building]) .hud-deco {opacity:1}
+#game-tower .hud-floor {position:absolute;left:8%;right:8%;top:62%;height:95%;transform-origin:50% 0;transform:perspective(760px) rotateX(64deg);
+  -webkit-mask:linear-gradient(transparent,#000 8%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;
+  mask:linear-gradient(transparent,#000 8%,#000 72%,transparent),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+#game-tower .hud-floor-grid {position:absolute;inset:0;background:
+  linear-gradient(90deg,#1c223047 2px,transparent 2px) 50% 0/64px 64px,linear-gradient(#1c223047 2px,transparent 2px) 0 0/64px 64px}
+#game-tower .hud-disc {position:absolute;left:50%;top:8%;width:min(46vw,860px);aspect-ratio:1;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(closest-side,#1c223066,#1c223024 62%,transparent)}
+
+/* ── the section word: slides in from the right behind the stack, then flashes in negative ── */
+#game-tower .hud-word {position:absolute;left:50%;top:50%;width:100vw;display:grid;padding:0 1.5vw;box-sizing:border-box;
+  font:400 clamp(120px,19.5vw,440px)/.94 Anton,Impact,sans-serif;row-gap:.03em;letter-spacing:-.005em;color:#1649ff47;white-space:nowrap;
+  translate:-50% -44%;transform:translateX(105vw);transition:transform 1.05s cubic-bezier(.16,1,.3,1)}
+#game-tower .hud-word span {justify-self:start;padding:.03em .05em 0;line-height:.94}
+/* the second line keeps clear of the name in the bottom-left corner */
+#game-tower .hud-word span:last-child {justify-self:end}
+#game-tower.hud-in .hud-word {transform:none}
+#game-tower.hud-gone .hud-word {transform:translateX(-105vw);transition-duration:.7s;transition-timing-function:cubic-bezier(.7,0,.84,0)}
+#game-tower .hud-word.is-flash span {animation:hud-negative .62s steps(1,end) 1}
+@keyframes hud-negative {0%{background:var(--hud-ink);color:var(--hud-paper)}18%{background:transparent;color:#1649ff47}36%{background:var(--tower-accent);color:#fff}58%,100%{background:transparent;color:#1649ff47}}
+
+/* ── entrances and exits ── */
+#game-tower.has-hud :is(.tower-index,.tower-side,.tower-cue,.tower-nav,.tower-continue) {visibility:visible}
+#game-tower.has-hud :is(.hud-head,.tower-counter,.tower-index h3,.tower-nav,.hud-strip,.tower-preview,.hud-nosignal,.tower-select,.tower-cue,.tower-continue) {
+  --ease-in:cubic-bezier(.16,1,.3,1);--ease-out:cubic-bezier(.7,0,.84,0);
+  transition:opacity .32s var(--ease-out),transform .38s var(--ease-out),clip-path .38s var(--ease-out),visibility 0s linear .4s;opacity:0;visibility:hidden;pointer-events:none}
+/* out of view: left pieces slide out to the left, right pieces to the right; blocks wipe shut */
+#game-tower.has-hud :is(.hud-head,.tower-index h3) {clip-path:inset(0 100% 0 0)}
+#game-tower.has-hud .tower-counter {clip-path:inset(0 100% 0 0);transform:translateX(-30px)}
+#game-tower.has-hud .tower-nav {transform:translateX(-140%)}
+#game-tower.has-hud .tower-continue {transform:translateY(40px)}
+#game-tower.has-hud .hud-strip {clip-path:inset(0 0 0 100%)}
+#game-tower.has-hud :is(.tower-preview,.hud-nosignal) {transform:translateX(70px)}
+#game-tower.has-hud .tower-select {transform:translateX(70px)}
+#game-tower.has-hud .tower-cue {transform:translateY(12px)}
+/* in */
+#game-tower.has-hud.hud-in :is(.hud-head,.tower-counter,.tower-index h3),
+#game-tower.has-hud.hud-ui :is(.tower-nav,.hud-strip,.tower-preview,.hud-nosignal,.tower-select,.tower-cue,.tower-continue) {
+  opacity:1;visibility:visible;pointer-events:auto;transform:none;clip-path:inset(0 0 0 0);
+  transition:opacity .45s var(--ease-in),transform .7s var(--ease-in),clip-path .6s var(--ease-in),visibility 0s}
+#game-tower.has-hud.hud-in .tower-counter {transition-delay:.08s}
+#game-tower.has-hud.hud-in .tower-index h3 {transition-delay:.16s}
+#game-tower.has-hud.hud-ui .tower-nav {transition-delay:.05s}
+#game-tower.has-hud.hud-ui .hud-strip {transition-delay:.1s}
+#game-tower.has-hud.hud-ui :is(.tower-preview,.hud-nosignal) {transition-delay:.17s}
+#game-tower.has-hud.hud-ui .tower-select {transition-delay:.24s}
+#game-tower.has-hud.hud-ui .tower-cue {transition-delay:.3s}
+#game-tower.has-hud.hud-ui .tower-continue {transition-delay:.34s}
+/* the no-signal plate only exists for empty slots */
+#game-tower.has-hud:not([data-hud-empty]) .hud-nosignal {display:none}
+@media(prefers-reduced-motion:reduce){
+  #game-tower.has-hud :is(.hud-head,.tower-counter,.tower-index h3,.tower-nav,.hud-strip,.tower-preview,.hud-nosignal,.tower-select,.tower-cue,.tower-continue,.hud-word) {transition:none!important}
+}
+
+#game-tower .tower-preview [hidden],
+#game-tower .tower-preview[data-kind="project"] .hud-play {display:none}
+#game-tower [data-tower-preview-label] {font-style:normal}
+#game-tower [data-tower-cover-type] {
+  display:grid;place-items:center;width:100%;aspect-ratio:16/10;
+  background:var(--tower-accent);color:var(--hud-paper);
+  font:400 clamp(64px,6vw,116px)/1 Anton,Impact,sans-serif;
+}
+#game-tower.has-hud .tower-index h3 {max-width:min(100%,10ch);overflow-wrap:anywhere}
+#game-tower.has-hud .tower-index h3[data-long-name] {
+  max-width:min(100%,19ch);font-size:clamp(21px,min(2.3vw,4.5vh),42px);line-height:1.06;
+}
+@media(max-width:760px),(max-width:960px) and (orientation:portrait) {
+  #game-tower [data-tower-cover-type] {width:28%;height:46px;font-size:34px}
+  #game-tower.has-hud .tower-index h3 {max-width:100%}
+  #game-tower.has-hud .tower-index h3[data-long-name] {max-width:100%;font-size:clamp(16px,4vw,23px)}
+}
+
+/* ── project brief and sheet ── */
+#game-tower .hud-brief {position:relative;margin-top:16px;padding:12px 0 2px;border-top:2px solid var(--hud-ink);background:var(--hud-paper)}
+#game-tower .hud-brief-text {margin:0;font:500 clamp(15px,1.15vw,18px)/1.28 Barlow,Arial,sans-serif;color:var(--hud-ink);
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+#game-tower .hud-brief-more {display:flex;align-items:center;gap:8px;margin:9px 0 0;font:700 10px/1 var(--hud-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--hud-mute)}
+#game-tower .hud-brief-more i {width:0;height:0;border-block:5px solid transparent;border-right:8px solid var(--hud-orange);animation:hud-nudge 1.4s ease-in-out infinite}
+@keyframes hud-nudge {50%{translate:-4px 0}}
+/* the brief comes in with the preview and leaves with it */
+#game-tower.has-hud .hud-brief {opacity:0;visibility:hidden;transform:translateX(70px);
+  transition:opacity .32s cubic-bezier(.7,0,.84,0),transform .38s cubic-bezier(.7,0,.84,0),visibility 0s linear .4s}
+#game-tower.has-hud.hud-ui .hud-brief {opacity:1;visibility:visible;transform:none;
+  transition:opacity .45s cubic-bezier(.16,1,.3,1) .2s,transform .7s cubic-bezier(.16,1,.3,1) .2s,visibility 0s}
+
+#game-tower .hud-sheet {display:none}
+@media(min-width:761px) and (orientation:landscape),(min-width:961px){
+  #game-tower.has-hud .tower-preview > .hud-sr {position:absolute!important;width:1px;height:1px;padding:0!important;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* very long names keep to three lines here; the sheet shows them whole */
+  #game-tower.has-hud .tower-index h3[data-long-name] {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;
+    padding-bottom:0;line-height:1.12;border-bottom:16px solid transparent;
+    background:linear-gradient(90deg,var(--hud-ink) 70%,var(--tower-accent) 70% 88%,var(--hud-orange) 88%) left bottom/min(100%,260px) 6px no-repeat border-box}
+  #game-tower.has-hud .tower-index h3[data-long-name]::after {display:none}
+  /* only the plates themselves count as the column, not the empty space around them */
+  #game-tower.has-hud .tower-side {pointer-events:none}
+  #game-tower.has-hud.hud-ui .tower-side > * {pointer-events:auto}
+  #game-tower .hud-sheet {--wipe:cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;position:absolute;z-index:4;right:0;top:clamp(84px,10.5svh,104px);bottom:clamp(30px,4.5svh,48px);width:min(56vw,840px);
+    background:var(--hud-paper);outline:2px solid var(--hud-ink);box-shadow:14px 14px 0 var(--tower-accent);
+    visibility:hidden;pointer-events:none;clip-path:inset(-2px -20px -20px 100%);
+    transition:clip-path .34s var(--wipe),visibility 0s linear .34s}
+  /* a cobalt plate wipes in first, then pulls away to the left and leaves the sheet behind */
+  #game-tower .hud-sheet::after {content:"";position:absolute;inset:-2px;z-index:3;background:var(--tower-accent);transform-origin:0 50%;pointer-events:none;transition:transform .01s linear .34s}
+  #game-tower.hud-open .hud-sheet {visibility:visible;pointer-events:auto;clip-path:inset(-2px -20px -20px 0);transition:clip-path .42s var(--wipe),visibility 0s}
+  #game-tower.hud-open .hud-sheet::after {transform:scaleX(0);transition:transform .42s var(--wipe) .3s}
+  #game-tower .hud-sheet-strip {display:flex;align-items:center;gap:16px;margin:0;height:30px;padding:0 14px 0 0;background:var(--hud-ink);color:var(--hud-paper);
+    font:700 11px/1 var(--hud-mono);letter-spacing:.14em;white-space:nowrap}
+  #game-tower .hud-sheet-tag {align-self:stretch;display:flex;align-items:center;padding:0 12px;background:var(--hud-orange);color:#fff}
+  #game-tower .hud-sheet-url {margin-left:auto;color:#9aa0b2;letter-spacing:.06em;overflow:hidden;text-overflow:ellipsis}
+  /* the sheet runs nearly the full height: the preview takes whatever the text row leaves */
+  #game-tower .hud-sheet-body {flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+  #game-tower .hud-sheet-media {position:relative;display:block;padding:0;border:0;background:var(--hud-ink);overflow:hidden;cursor:pointer}
+  #game-tower .hud-sheet-media :is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.05)}
+  #game-tower .hud-sheet-media [hidden] {display:none}
+  #game-tower .hud-sheet[data-empty] .hud-sheet-media {background:repeating-linear-gradient(-45deg,#ffffff14 0 3px,transparent 3px 12px),var(--tower-accent)}
+  #game-tower .hud-sheet-media :is(.hud-frame,.hud-scan) {height:100%;aspect-ratio:auto}
+  #game-tower .hud-sheet-media:focus-visible {outline:3px solid var(--hud-orange);outline-offset:-3px}
+  /* the text row keeps one height, so the preview does not jump between layers */
+  #game-tower .hud-sheet-info {display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:26px;min-width:0;height:clamp(220px,31svh,290px);box-sizing:border-box;padding:20px 24px 22px;border-top:2px solid var(--hud-ink)}
+  #game-tower .hud-sheet-id {display:flex;flex-direction:column;min-width:0}
+  #game-tower .hud-sheet-text {position:relative;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 14px 0 24px;border-left:2px solid var(--hud-ink);
+    scrollbar-width:thin;scrollbar-color:var(--hud-orange) #1c22301f}
+  #game-tower .hud-sheet-text::-webkit-scrollbar {width:6px}
+  #game-tower .hud-sheet-text::-webkit-scrollbar-track {background:#1c22301f}
+  #game-tower .hud-sheet-text::-webkit-scrollbar-thumb {background:var(--hud-orange)}
+  #game-tower .hud-sheet-text:focus-visible {outline:3px solid var(--hud-orange);outline-offset:4px}
+  /* more below: the last lines fade and a hint sticks to the bottom of the column */
+  #game-tower .hud-sheet-scroll {position:sticky;bottom:0;display:none;margin:-34px 0 0;padding:34px 0 0;text-align:right;pointer-events:none;
+    background:linear-gradient(#dedbd300,var(--hud-paper) 72%)}
+  #game-tower .hud-sheet-scroll span {display:inline-block;padding:4px 7px 3px;background:var(--hud-orange);color:#fff;font:700 9px/1 var(--hud-mono);letter-spacing:.18em;text-transform:uppercase}
+  #game-tower .hud-sheet-scroll i {font-style:normal;display:inline-block;animation:hud-drop 1.2s ease-in-out infinite}
+  @keyframes hud-drop {50%{translate:0 2px}}
+  #game-tower .hud-sheet-text.has-more .hud-sheet-scroll {display:block}
+  #game-tower .hud-sheet-num {display:flex;align-items:flex-end;gap:6px;margin:0 0 6px;font:400 clamp(54px,4.6vw,84px)/.8 Anton,Impact,sans-serif;color:var(--tower-accent)}
+  #game-tower .hud-sheet-num span {font-size:.34em;line-height:1;color:var(--hud-ink)}
+  #game-tower .hud-sheet-info h4 {margin:8px 0 0;font:700 clamp(26px,2.3vw,42px)/.98 Syne,Arial,sans-serif;letter-spacing:-.045em;color:var(--hud-ink);text-wrap:balance}
+  #game-tower .hud-sheet-info h4[data-long] {font-size:clamp(18px,1.45vw,25px);line-height:1.06;letter-spacing:-.03em}
+  #game-tower .hud-sheet-about {
+    font:500 clamp(15px,1.12vw,18px)/1.3 Barlow,Arial,sans-serif;color:var(--hud-ink)}
+  #game-tower .hud-sheet-about p {margin:0}
+  #game-tower .hud-sheet-about p + p {margin-top:.45em}
+  #game-tower .hud-sheet-controls {margin-top:14px}
+  #game-tower .hud-sheet-label + .hud-sheet-about {margin-top:0}
+  #game-tower .hud-sheet-controls[hidden] {display:none}
+  #game-tower .hud-sheet-label {display:inline-block;margin:0 0 7px;padding:3px 6px 2px;background:var(--hud-ink);color:var(--hud-paper);font:700 9px/1 var(--hud-mono);letter-spacing:.2em;text-transform:uppercase}
+  #game-tower .hud-sheet-controls ul {margin:0;padding:0;list-style:none;display:grid;gap:4px;font:700 11px/1.3 var(--hud-mono);letter-spacing:.02em;color:var(--hud-mute)}
+  #game-tower .hud-sheet-controls li {display:grid;grid-template-columns:10px 1fr;gap:6px}
+  #game-tower .hud-sheet-controls li::before {content:"";width:6px;height:6px;margin-top:4px;background:var(--hud-orange)}
+  #game-tower .hud-sheet-acts {display:flex;gap:10px;margin-top:auto;padding-top:16px}
+  #game-tower .hud-sheet-acts > * {display:flex;align-items:center;gap:12px;min-height:44px;padding:0 0 0 14px;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+    font:400 clamp(16px,1.25vw,21px)/1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+  #game-tower .hud-sheet-itch {background:var(--hud-ink);color:var(--hud-paper)}
+  #game-tower .hud-sheet-itch b {align-self:stretch;display:grid;place-items:center;width:44px;background:var(--hud-orange);color:#fff;font:700 18px/1 Arial,sans-serif}
+  #game-tower .hud-sheet-itch[hidden] {display:none}
+  #game-tower .hud-sheet-full {padding-right:14px;background:var(--tower-accent);color:#fff}
+  #game-tower .hud-sheet-acts > *:hover {filter:brightness(1.15)}
+  #game-tower .hud-sheet-acts > *:focus-visible {outline:3px solid var(--hud-orange);outline-offset:2px}
+  /* the contents settle in after the cobalt pulls away */
+  #game-tower .hud-sheet-media :is(img,video) {scale:1.12;transition:scale .3s ease}
+  #game-tower.hud-open .hud-sheet-media :is(img,video) {scale:1;transition:scale 1s cubic-bezier(.16,1,.3,1) .35s}
+  #game-tower .hud-sheet-info > * > * {opacity:0;translate:26px 0;transition:opacity .15s,translate .15s}
+  #game-tower.hud-open .hud-sheet-info > * > * {opacity:1;translate:0 0;transition:opacity .4s ease calc(.42s + var(--i,0) * .05s),translate .6s cubic-bezier(.16,1,.3,1) calc(.42s + var(--i,0) * .05s)}
+  #game-tower .hud-sheet-info > * > :nth-child(2){--i:1} #game-tower .hud-sheet-info > * > :nth-child(3){--i:2}
+  #game-tower .hud-sheet-text > *{--i:1} #game-tower .hud-sheet-text > :nth-child(2){--i:2} #game-tower .hud-sheet-text > :nth-child(3){--i:3}
+
+  /* while the sheet is open: the readout steps aside, the column's own plates hide under the sheet,
+     and the stack slides left into the free space */
+  #game-tower.has-hud .tower-index,#game-tower.has-hud .tower-continue {transition:opacity .4s ease .1s,translate .6s cubic-bezier(.16,1,.3,1) .05s}
+  #game-tower.has-hud.hud-open .tower-index,#game-tower.has-hud.hud-open .tower-continue {opacity:0;translate:-56px 0;pointer-events:none;transition:opacity .25s ease,translate .4s cubic-bezier(.7,0,.84,0)}
+  #game-tower.has-hud.hud-open .tower-index * {pointer-events:none}
+  #game-tower.has-hud.hud-ui.hud-open .tower-side > :not(.hud-sheet) {opacity:0;pointer-events:none;transition:opacity .2s ease .25s}
+  #game-tower .tower-drawing,#game-tower .hud-floor {transition:translate .75s cubic-bezier(.65,0,.2,1),scale .75s cubic-bezier(.65,0,.2,1)}
+  #game-tower.hud-open .tower-drawing {translate:var(--hud-shift,0px) 0;scale:.86}
+  #game-tower.hud-open .hud-floor {translate:var(--hud-shift,0px) 0}
+  /* the temporary lens debug button would sit on the sheet's corner */
+  body:has(#game-tower.hud-open) .lens-debug-toggle {opacity:0;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #game-tower :is(.hud-sheet,.hud-sheet::after,.hud-sheet-info > * > *,.hud-sheet-media img,.hud-sheet-media video,.tower-drawing,.hud-floor,.tower-index,.tower-continue,.hud-brief) {transition:none!important}
+  #game-tower .hud-brief-more i {animation:none}
+}
+@media(max-width:760px),(max-width:960px) and (orientation:portrait){#game-tower .hud-brief{display:none}}
+
+/* ── end of the stack: one line above the top layer that leads on ── */
+#game-tower .hud-end {position:absolute;z-index:5;left:50%;top:21%;translate:-50% 0;display:flex;align-items:stretch;gap:0;padding:0;border:0;border-radius:0;cursor:pointer;
+  background:var(--hud-ink);color:var(--hud-paper);box-shadow:8px 8px 0 var(--hud-orange);white-space:nowrap;
+  opacity:0;visibility:hidden;pointer-events:none;clip-path:inset(0 100% 0 0);
+  transition:opacity .25s ease,clip-path .35s cubic-bezier(.7,0,.84,0),visibility 0s linear .35s}
+#game-tower .hud-end.is-on {opacity:1;visibility:visible;pointer-events:auto;clip-path:inset(-20px -20px -20px 0);
+  transition:opacity .3s ease .25s,clip-path .6s cubic-bezier(.16,1,.3,1) .25s,visibility 0s}
+#game-tower .hud-end-tag {display:flex;align-items:center;padding:0 12px;background:var(--tower-accent);color:#fff;font:700 10px/1 var(--hud-mono);letter-spacing:.2em}
+#game-tower .hud-end-text {padding:13px 16px 11px;font:400 clamp(18px,1.5vw,26px)/1 Anton,Impact,sans-serif;letter-spacing:.03em;text-transform:uppercase}
+#game-tower .hud-end i {display:grid;place-items:center;width:46px;background:var(--hud-orange);color:#fff;font:700 20px/1 Arial,sans-serif;font-style:normal}
+#game-tower .hud-end.is-on i {animation:hud-drop 1.2s ease-in-out infinite}
+#game-tower .hud-end:hover {background:var(--tower-accent)}
+#game-tower .hud-end:focus-visible {outline:3px solid var(--hud-orange);outline-offset:3px}
+@media(max-width:760px),(max-width:960px) and (orientation:portrait){
+  #game-tower .hud-end {top:4%;box-shadow:5px 5px 0 var(--hud-orange)}
+  #game-tower .hud-end-tag {display:none}
+  #game-tower .hud-end-text {padding:10px 12px 8px;font-size:16px}
+  #game-tower .hud-end i {width:36px}
+}
+@media(prefers-reduced-motion:reduce){#game-tower .hud-end{transition:none!important}#game-tower .hud-end i{animation:none!important}}

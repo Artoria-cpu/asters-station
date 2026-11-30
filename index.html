@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-type="software" data-motion="live">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aster's Station</title>
+<meta name="description" data-zh-content="Aster 的游戏作品、创作笔记，以及住在屏幕里的小角色。" content="Aster’s games and development notes. A screen, a curious character, and work in progress."><meta name="theme-color" content="#081539"><meta name="page-type" content="software"><meta name="site-kind" content="gaming">
+<meta property="og:title" content="Aster's Station"><meta property="og:description" data-zh-content="游戏作品与开发笔记。" content="Games and development notes."><meta property="og:type" content="website">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="preload" href="./fonts/syne-variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css?v=119"><link rel="stylesheet" href="./assets/motion/motion.css"><link rel="stylesheet" href="./monitor-model.css">
+<link rel="stylesheet" href="./hardware-environment.css?v=106"><link rel="stylesheet" href="./game-pack.css?v=112"><link rel="stylesheet" href="./game-pack-assembly.css?v=114"><link rel="stylesheet" href="./game-pack-effects.css?v=121"><link rel="stylesheet" href="./games-impact.css?v=92">
+<link rel="stylesheet" href="./game-tower.css?v=119"><link rel="stylesheet" href="./tower-hud.css?v=15"><link rel="stylesheet" href="./achievement.css"><link rel="stylesheet" href="./tube-counter.css?v=72"><link rel="stylesheet" href="./about-signal.css?v=122"><link rel="stylesheet" href="./about-takeover.css?v=95"><link rel="stylesheet" href="./about-profile.css?v=122"><link rel="stylesheet" href="./about-route.css?v=123">
+<link rel="preload" href="./fonts/silkscreen-regular.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+history.scrollRestoration="manual";
+if(location.hash)history.replaceState(null,"",location.pathname+location.search);
+const screenRoot=document.documentElement;
+try{if(localStorage.getItem('aster.site.language')==='zh-CN')screenRoot.lang='zh-CN';}catch{}
+screenRoot.setAttribute('data-screen-pinned','');
+screenRoot.setAttribute('data-screen-entering','');
+scrollTo(0,0);
+// A press that starts during the entrance must also release harmlessly afterwards.
+let earlyPress=false;
+addEventListener('pointerdown',()=>{earlyPress=screenRoot.hasAttribute('data-screen-entering');},true);
+addEventListener('click',event=>{
+  if((screenRoot.hasAttribute('data-screen-entering')||(event.detail>0&&earlyPress))&&event.target.closest?.('#top,.site-header a,.skip-link')){
+    event.preventDefault();event.stopImmediatePropagation();
+  }
+  earlyPress=false;
+},true);
+</script>
+<script type="module" src="./tower-hud.js?v=15"></script><script type="module" src="./app.js?v=135"></script><script type="module" src="./assets/motion/motion.js"></script><script type="module" src="./assets/moments/moments.js"></script><script type="module" src="./about-takeover.js?v=123"></script>
+<link rel="stylesheet" href="./game-card-inspect.css?v=117"><link rel="stylesheet" href="./navigation-language.css">
+</head>
+<body>
+<button class="lens-debug-toggle" popovertarget="lens-debug-panel" aria-controls="lens-debug-panel" data-zh="镜头调试 · 临时">Lens debug · Temporary</button>
+<section class="lens-debug-panel" id="lens-debug-panel" popover aria-labelledby="lens-debug-title">
+  <div class="lens-debug-heading"><h2 id="lens-debug-title" data-zh="镜头调试">Lens debug</h2><button popovertarget="lens-debug-panel" popovertargetaction="hide" aria-label="Close lens debug" data-zh-label="关闭镜头调试">×</button></div>
+  <label for="lens-radius"><span data-zh="大小">Size</span> <output id="lens-radius-value" for="lens-radius">100%</output></label>
+  <input id="lens-radius" type="range" min="20" max="100" step="1" value="100">
+  <label for="lens-strength"><span data-zh="强度">Strength</span> <output id="lens-strength-value" for="lens-strength">30%</output></label>
+  <input id="lens-strength" type="range" min="0" max="100" step="1" value="30">
+  <div class="lens-debug-footer"><span data-zh="实时预览 · 刷新后重置">Live preview · Resets on reload</span><button id="lens-reset" data-zh="重置">Reset</button></div>
+</section>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="screen-lens" x="0" y="0" width="1" height="1" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="screen-lens-map" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="lens-map"/><feDisplacementMap id="screen-lens-warp" in="SourceGraphic" in2="lens-map" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<!-- Gaming portfolio. Graphite / cobalt / warm ivory; Syne display with a restrained lemon accent. About: five chapters on the curved sheet (tracking-mode name, paper-strip major, map school, archive profile, collage experience), each scrubbed by ScrollTrigger. -->
+<a class="skip-link" href="#games" data-zh="跳到游戏作品">Skip to games</a>
+<aside id="discovery-achievement" class="achievement-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+  <img src="./character-avatar.webp" width="48" height="48" alt="Character portrait" data-zh-alt="角色头像">
+  <div class="achievement-copy"><p class="achievement-label" data-zh="成就解锁！">Achievement made!</p><h2 class="achievement-title" data-zh="这是什么？">What is this?</h2><p class="achievement-description" data-zh="你发现了我的网站！">You found my website!</p></div>
+</aside>
+<audio id="background-music" loop preload="none" hidden></audio>
+<audio id="finger-snap" src="./finger-snap.mp3" preload="auto" hidden></audio>
+<audio id="achievement-sound" src="./achievement-chime.mp3" preload="auto" hidden></audio>
+
+<main class="scroll-journey" id="scroll-journey"><div class="scroll-camera" id="scroll-camera"><div id="tube-counter" class="tube-counter" role="img" aria-label="Video counter, no video playing"><canvas id="tube-counter-canvas" aria-hidden="true"></canvas></div><header class="site-header nav"><a class="brand" href="#top" aria-label="Aster home" data-zh-label="返回 Aster 首页"><span class="brand-star" aria-hidden="true">✳</span></a><div class="header-actions"><div class="language-switch" role="group" aria-label="Site language" data-zh-label="网站语言"><button type="button" data-set-language="en" lang="en" aria-pressed="true">English</button><span aria-hidden="true">/</span><button type="button" data-set-language="zh-CN" lang="en" aria-label="Chinese · 简体中文" aria-pressed="false">Chinese</button></div><nav aria-label="Main navigation" data-zh-label="主导航" class="nav__links"><a href="#top" data-zh="展映">Show</a><a href="#games" data-zh="作品">Work</a><a href="#about" data-zh="关于">About</a></nav><details class="display-menu" id="display-menu"><summary aria-label="More navigation and display settings" data-zh-label="更多导航与屏幕设置"><span></span><span></span></summary><div class="display-menu-panel" id="display-menu-panel" popover><nav aria-label="More navigation" data-zh-label="更多导航"><a href="#contact" data-zh="联系">Contact</a></nav><div class="display-settings"><button id="motion" aria-label="Pause animation" aria-pressed="false"><span id="motion-label">Pause</span><span id="motion-symbol" aria-hidden="true">Ⅱ</span></button><button id="refresh-screen" aria-label="Retune screen" data-zh-label="重新调谐屏幕"><span data-zh="重新调谐屏幕">Retune screen</span><span aria-hidden="true">≋</span></button><button id="next-background"><span data-zh="响指切换视频">Snap to switch video</span><span aria-hidden="true">▣</span></button><button id="power" aria-label="Turn off display" aria-pressed="true"><span id="power-label">Turn off display</span><span aria-hidden="true">⏻</span></button></div></div></details></div></header><div class="space-grid" aria-hidden="true"><i></i><i></i></div><div class="world-plane" id="world-plane">
+<section class="hero scene-panel" id="top" data-enter aria-label="Aster’s character display" data-zh-label="Aster 的角色展映屏"><div class="monitor-frame" aria-hidden="true"></div><button id="character-trigger" class="character-trigger" aria-label="Drag the character" data-zh-label="拖动角色" hidden></button><div class="screen-media" aria-hidden="true"><video id="screen-video" muted loop playsinline preload="none" disablepictureinpicture></video></div><div id="screen-sound-note" role="status" hidden><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-zh="轻点开启声音">Tap for sound</span></div><div class="screen-glass" id="screen-glass"><div id="current-game" class="current-game" role="status" aria-live="polite" aria-atomic="true" hidden><span class="current-game-dot" aria-hidden="true"></span><span class="current-game-copy"><span data-game-name data-ascii-run></span><canvas id="current-game-ascii" aria-hidden="true"></canvas></span></div><div id="screen-start" class="screen-start" role="note" aria-label="Scroll or click to begin. Drag the character anywhere." data-zh-label="滚动或点击屏幕开始。可随意拖动角色。" hidden><div class="screen-start-copy" aria-hidden="true"><span data-ascii-run data-zh="滚动或点击屏幕开始。">Scroll or click to begin.</span><span data-ascii-run data-zh="可随意拖动角色。">Drag the character anywhere.</span></div><canvas id="screen-start-ascii" aria-hidden="true"></canvas></div><div class="screen-coating" aria-hidden="true"><div class="scanlines"></div><div class="refresh-beam"></div></div><canvas id="ascii-boot" aria-hidden="true" hidden></canvas><div id="monitor" class="monitor"><div id="screen" class="screen"><div class="display-content" id="display-content">
+<div class="screen-title standing"><h1 aria-label="Aster’s Station"><span class="hero-name"><span class="hero-root" data-ascii-run>Aster</span><span class="hero-suffix"><span class="hero-apostrophe" data-ascii-run>’</span><span data-ascii-run>s</span></span></span><span class="hero-category"><span data-ascii-run>Station</span></span><canvas id="ascii-title" aria-hidden="true"></canvas></h1>
+</div>
+<canvas id="character" aria-hidden="true"></canvas><canvas id="crt-output" aria-label="A curious ASCII character standing, resting, sleeping and looking around" data-zh-label="一个会四处张望、休息和打盹的字符角色"></canvas><div class="boot-status" id="boot-status" role="status" data-zh="正在连接信号…">Connecting the signal…</div>
+</div>
+<div id="screen-about" class="screen-about" role="region" aria-labelledby="screen-about-title" aria-hidden="true" inert hidden>
+  <div class="screen-about-frame">
+    <h2 id="screen-about-title" aria-label="Designed around how players feel." data-zh-label="从玩家的感受出发做设计。"><span data-ascii-run aria-hidden="true" data-zh="从玩家的感受">Designed around</span><span data-ascii-run aria-hidden="true" data-zh="出发做设计。">how players feel.</span><canvas id="screen-about-ascii" aria-hidden="true"></canvas></h2>
+    <p class="screen-explore-prompt"><span class="screen-explore-label" data-zh="下滑探索更多">Scroll to explore more</span><span class="screen-explore-arrow" data-ascii-run aria-hidden="true">↓</span><span data-ascii-run aria-hidden="true" data-zh="下滑探索更多">Scroll to explore more</span><span class="screen-explore-arrow" data-ascii-run aria-hidden="true">↓</span><canvas id="screen-explore-ascii" aria-hidden="true"></canvas></p>
+  </div>
+</div>
+</div></div></div></section>
+<section class="games section pack-section" id="games" aria-labelledby="games-title"><div class="wrap">
+  <h2 id="games-title" class="games-heading scene-panel"><span>GAMES</span></h2>
+  <div class="tower-chapter scene-panel" id="game-tower" tabindex="0" role="region" aria-label="Explore the 23 game layers">
+    <div class="tower-layout">
+      <div class="tower-index">
+        <div class="tower-readout">
+          <span class="tower-kicker">GAME LAYERS</span>
+          <p class="tower-counter"><strong data-tower-number>01</strong><span> / <span data-tower-total>23</span></span></p>
+          <h3 data-tower-name>Poke Night</h3>
+        </div>
+        <div class="tower-nav" role="group" aria-label="Browse game layers">
+          <button type="button" data-tower-next aria-label="Next game layer">↑</button>
+          <input type="range" class="tower-range" data-tower-range aria-label="Game layer" aria-orientation="vertical" min="1" max="23" step="1" value="1">
+          <button type="button" data-tower-prev aria-label="Previous game layer">↓</button>
+        </div>
+      </div>
+      <div class="tower-drawing" role="group" aria-label="Game tower"><canvas aria-hidden="true"></canvas><div class="tower-hits"></div></div>
+      <div class="tower-side">
+        <button type="button" class="tower-preview" data-tower-watch aria-label="Watch gameplay"><img alt="" decoding="async"><i data-tower-cover-type hidden aria-hidden="true"></i><span><em data-tower-preview-label>Watch gameplay</em> <b aria-hidden="true">↗</b></span></button>
+        <button type="button" class="tower-select" data-tower-select>Isolate layer <span aria-hidden="true">↗</span></button>
+        <p class="tower-cue"><span class="tower-mouse" aria-hidden="true"></span><span data-tower-cue>Scroll over the tower to browse · Click a layer to isolate</span></p>
+      </div>
+      <button class="tower-continue" type="button" data-tower-continue>Next section</button>
+    </div>
+  </div>
+  <div class="section-head scene-panel"><div class="standing"><h3 class="eyebrow">group projects</h3></div><p class="section-note"><span class="pack-intro-note">Nine cards. One pack.</span><span class="pack-open-note">Scroll down or click to tear it open.</span></p></div>
+  <div id="game-pack-stage" class="pack-stage scene-panel" data-pack-state="closed">
+    <div class="pack-scene-content"><span class="pack-ground-shadow" aria-hidden="true"></span>
+    <button id="open-pack" class="card-pack" type="button" aria-label="Open group projects pack of nine cards">
+      <span class="pack-shell" aria-hidden="true">
+        <span class="pack-back"></span>
+        <span class="pack-mouth"></span><span class="pack-card-stack"></span>
+        <span class="pack-tear"><span class="pack-tear-print"><span>ASTER’S STATION</span><span class="pack-tear-mark">TEAR HERE</span></span><span class="pack-tear-fold"></span><span class="pack-tear-back"></span></span>
+        <span class="pack-body"><i class="pack-foil-spill" aria-hidden="true"></i><span class="pack-series">PLAYER FIRST · VOL. 01</span><span class="pack-emblem"><svg viewBox="0 0 200 84" aria-hidden="true"><ellipse cx="71" cy="42" rx="66" ry="31"/><ellipse cx="71" cy="42" rx="43" ry="31"/><ellipse cx="71" cy="42" rx="17" ry="31"/><path d="M5 42h132M71 11v62M148 42h44M174 24v36"/><circle cx="174" cy="42" r="7"/></svg></span><span class="pack-title">group<br>projects</span><span class="pack-count">9 CARDS. MADE TO PLAY.</span><span class="pack-instruction">Scroll or click to tear open</span><span class="pack-footer">ASTER’S STATION</span></span>
+        <span class="pack-lip"></span>
+      </span>
+    </button>
+    <div class="pack-deck" role="group" aria-label="Game cards" hidden></div>
+    </div>
+    <div class="pack-tray-controls">
+      <p class="pack-focus-hint" hidden>Choose a face-up card to explore.</p>
+      <button id="close-pack" type="button" hidden>Close pack</button>
+    </div>
+  </div>
+</div></section>
+<section class="about-ch ch-name section" id="about" data-chapter="name" aria-labelledby="about-title"><div class="ch-panel scene-panel ab-stage" data-pin>
+  <div class="kv" id="about-kv">
+    <div class="kv-ground" aria-hidden="true">
+      <div class="kv-back" data-layer="back">
+        <div class="kv-footage"></div>
+        <canvas class="kv-ascii"></canvas>
+        <i class="kv-dotfield d-1"></i><i class="kv-dotfield d-2"></i><i class="kv-dotfield d-3"></i>
+        <svg class="kv-geo" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+          <circle cx="1180" cy="150" r="120"/><circle cx="1180" cy="150" r="78" class="dash"/><path d="M1060 150h240M1180 30v240"/>
+          <path d="M150 560 250 400 350 560Z"/><path d="M80 90h70v70h-70z M80 90l70 70M150 90l-70 70" class="dash"/>
+          <path d="M640 40a420 420 0 0 1 330 160" class="dash"/><circle cx="420" cy="120" r="5" class="fill"/><circle cx="1460" cy="520" r="5" class="fill"/>
+          <path d="M24 84h28M24 84v28M1576 84h-28M1576 84v28M24 556h28M24 556v-28M1576 556h-28M1576 556v-28" class="reg"/>
+        </svg>
+        <div class="kv-proto p-1"><span>WIREFRAME / 01</span></div>
+        <div class="kv-proto p-2"><span>PLAYTEST #12 — FEEL: OK</span></div>
+        <svg class="kv-stamp s-1" viewBox="0 0 200 200"><defs><path id="stamp-ring-1" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="58"/><text><textPath href="#stamp-ring-1">PROTOTYPE · ASTER STATION · V0.3 ·</textPath></text><text x="100" y="112" text-anchor="middle" class="big">P1</text></svg>
+        <svg class="kv-stamp s-2" viewBox="0 0 200 200"><defs><path id="stamp-ring-2" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs><circle cx="100" cy="100" r="92"/><text><textPath href="#stamp-ring-2">BUILD 1127 · NOT FINAL · PLAYTEST ·</textPath></text><text x="100" y="112" text-anchor="middle" class="big">✦</text></svg>
+        <i class="kv-holo"></i>
+      </div>
+      <div class="kv-mid">
+        <svg class="kv-hud" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice">
+          <g class="kv-spin"><circle class="ring" cx="800" cy="330" r="190"/><circle class="ticks" cx="800" cy="330" r="300" stroke-dasharray="1.5 22.8"/></g>
+          <g class="kv-spin-back"><circle class="ring faint" cx="800" cy="330" r="250" stroke-dasharray="140 18 4 18"/></g>
+          <circle class="band" cx="760" cy="790" r="250"/>
+        </svg>
+        <div class="kv-moons"><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span><span class="kv-moon"></span></div>
+      </div>
+      <i class="kv-vignette"></i>
+      <div class="kv-code"><span class="kv-bars" data-code="aster-station"></span><span>Max Wang · P1</span></div>
+      <p class="kv-side">ABOUT ME</p>
+    </div>
+    <h2 id="about-title" class="kv-paint" aria-label="Behind the screen, I’m Aster. Max Wang.">
+      <svg class="kv-wet-base" aria-hidden="true"></svg>
+      <svg class="kv-ribbon r-back" aria-hidden="true"></svg>
+      <span class="kv-letters" aria-hidden="true"><span>A</span><span>S</span><span>T</span><span>E</span><span>R</span></span>
+      <svg class="kv-wet-top" aria-hidden="true"></svg>
+      <svg class="kv-ribbon r-front" aria-hidden="true"></svg>
+    </h2>
+    <p class="kv-roles">Game design · Systems · Combat loops · Economy · Unity · JavaScript · Arduino</p>
+    <div class="kv-strip s-top" aria-hidden="true">
+      <div class="st-dash"><div class="st-loop" data-speed="80"><span>— · —— ·· ⁄ ——— · ⁚ —— · ·—  ⁄⁄ ——— ·· — ⁚ · ——— ·  —— ⁄ · ··· —— ⁚ — ·· ——— ⁄ · —— ·  </span></div></div>
+      <div class="st-back"><div class="st-loop" data-speed="14"><span>ABOUT ME ✱ ASTER ✱ PLAYER ONE ✱ BEHIND THE SCREEN ✱ </span></div></div>
+      <div class="st-row"><div class="st-track st-loop" data-speed="42"><div class="st-set">
+        <b class="st-tag">ABOUT · P1</b>
+        <span class="st-big">ABOUT:<i>ME</i><em class="st-script">aster</em></span>
+        <span class="st-dots"><i></i><i></i><i></i></span>
+        <span class="st-so">So,<i class="st-line"></i></span><span class="st-check"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="st-ghost">PLAY(<b>✱</b>)TEST</span>
+        <span class="st-note"><i class="st-o"></i> come play with me<br><b class="st-blink">[01]</b></span>
+        <svg class="st-cycle" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M28 20H11m6-6-6 6 6 6"/></svg><svg class="st-piece" viewBox="0 0 30 20"><path d="M0 0h30v10H20v10H10V10H0z"/></svg>
+        <span class="st-note"><b>[02]</b><br>to build worlds together</span>
+        <span class="st-card">designed by aster<br>for players <b>▸▸</b></span>
+        <span class="st-code"><small>0412 <b>∞</b> 1127</small><i class="st-bar" data-code="aster-p1"></i></span>
+        <span class="st-note">the<br>unfinished<br>levels.</span>
+        <svg class="st-star" viewBox="-10 -10 20 20"><path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5"/></svg><svg class="st-star" viewBox="-10 -10 20 20"><path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5"/></svg>
+        <span class="st-pill">アスター</span>
+        <span class="st-big">PLAYER<i>ONE</i></span>
+      </div></div></div>
+      <div class="st-front"><div class="st-loop" data-speed="78"><div class="st-front-set">
+        <span class="sk sk-orange" style="--r:-7deg;--dy:58%">P1 ★ ready</span>
+        <span class="sk sk-card" style="--r:4deg;--dy:-46%"><small>SAVE 01</small><i style="--v:.72"></i><small>72%</small></span>
+        <span class="sk sk-ink" style="--r:0deg;--dy:52%"><svg class="sk-pix" viewBox="0 0 30 30"><path d="M0 0h10v10H0zM20 0h10v10H20zM10 10h10v10H10zM0 20h10v10H0zM20 20h10v10H20z"/></svg></span>
+        <span class="sk sk-tag" style="--r:-3deg;--dy:-52%">HP ▮▮▮▮▯</span>
+        <span class="sk sk-ink" style="--r:-12deg;--dy:40%"><svg class="sk-cur" viewBox="0 0 12 18"><path d="M0 0v15l4-4 3 7 3-1-3-7h5z"/></svg></span>
+      </div></div></div>
+    </div>
+    <div class="kv-strip s-bottom" aria-hidden="true">
+      <div class="st-back"><div class="st-loop" data-speed="14"><span>GAME DESIGN ✱ SYSTEMS ✱ LOOPS ✱ PRESS START ✱ </span></div></div>
+      <div class="st-row"><div class="st-track st-loop" data-speed="42"><div class="st-set">
+        <b class="st-tag">LOOP · 03</b>
+        <span class="st-big">GAME:<i>DESIGN</i><em class="st-script">play</em></span>
+        <svg class="st-piece" viewBox="0 0 20 30"><path d="M0 0h10v20h10v10H0z"/></svg>
+        <span class="st-note"><b class="st-blink">[03]</b><br>systems · economy</span>
+        <span class="st-ghost">PRESS(<b>▸</b>)START</span>
+        <span class="st-check"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="st-note"><i class="st-o"></i> insert coin<br>to continue</span>
+        <svg class="st-piece" viewBox="0 0 30 20"><path d="M10 0h20v10H20v10H0V10h10z"/></svg><svg class="st-cycle" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M28 20H11m6-6-6 6 6 6"/></svg>
+        <span class="st-pill">ゲームデザイン</span>
+        <span class="st-card">input → action<br>→ feedback <b>↺</b></span>
+        <span class="st-code"><small>CONTINUE? <b>9</b></small><i class="st-bar" data-code="loop-03"></i></span>
+        <svg class="st-star" viewBox="-10 -10 20 20"><path d="M0-9V9M-7.8-4.5L7.8 4.5M-7.8 4.5L7.8-4.5"/></svg>
+        <span class="st-note"><b>[04]</b><br>combat loops<br>&amp; towers</span>
+        <span class="st-dots"><i></i><i></i><i></i></span>
+        <span class="st-big">LEVEL<i>UP</i></span>
+      </div></div></div>
+      <div class="st-front"><div class="st-loop" data-speed="78"><div class="st-front-set">
+        <span class="sk sk-tag" style="--r:3deg;--dy:-56%">lv.03 → 04</span>
+        <span class="sk sk-ink" style="--r:8deg;--dy:-44%"><svg class="sk-pix" viewBox="0 0 30 30"><path d="M0 0h10v10H0zM20 0h10v10H20zM10 10h10v10H10zM0 20h10v10H0zM20 20h10v10H20z"/></svg></span>
+        <span class="sk sk-orange" style="--r:6deg;--dy:-60%">1UP!</span>
+        <span class="sk sk-card" style="--r:-4deg;--dy:50%"><small>COMBO</small><i style="--v:.38"></i><small>x12</small></span>
+        <span class="sk sk-ink" style="--r:14deg;--dy:-40%"><svg class="sk-cur" viewBox="0 0 12 18"><path d="M0 0v15l4-4 3 7 3-1-3-7h5z"/></svg></span>
+      </div></div></div>
+      <div class="st-dash"><div class="st-loop" data-speed="80"><span>·· —— ⁄ · ——— ⁚ · —— ·· ⁄⁄ — · ——— ·· ⁚ —— · ⁄ ··· ——— · —— ⁚ ·· — ⁄ ——— · ··  </span></div></div>
+    </div>
+    <div class="kv-front" data-layer="front" aria-hidden="true">
+      <span class="kv-streak s-1"></span><span class="kv-streak s-2"></span><span class="kv-streak s-3"></span>
+      <svg class="kv-cross c-1" viewBox="0 0 100 100"><path d="M50 0v100M0 50h100"/></svg><svg class="kv-cross c-2" viewBox="0 0 100 100"><path d="M50 0v100M0 50h100"/></svg>
+      <div class="kv-boxes"></div>
+    </div>
+  </div>
+  <div class="ab-portal" aria-hidden="true"></div>
+  <div class="pf" id="about-profile" aria-labelledby="profile-title">
+    <div class="pf-illustration"><div class="pf-world" aria-hidden="true">
+      <canvas class="pf-layer l-grid pf-crowd" aria-hidden="true"></canvas>
+      <svg class="pf-layer l-rays" viewBox="-259.2 -162 1958.4 1224" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="pf-rays"></g><g class="pf-streaks"></g></svg>
+      <svg class="pf-layer l-mid" viewBox="-259.2 -162 1958.4 1224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="pf-orbit" d="M450 704C380 504 520 314 750 274S1200 304 1270 504 1170 844 950 864 520 884 450 704Z"/>
+        <path class="pf-steps" d="M0 880h60v-30h40v-30h40v-30h40v-30h40v-30h40"/>
+        <path class="pf-steps" d="M1440 250h-50v40h-40v40h-40v40h-40v40h-40v40"/>
+      </svg>
+      <svg class="pf-layer l-beams pf-beams" viewBox="-259.2 -162 1958.4 1224" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <svg class="pf-layer l-front" viewBox="-259.2 -162 1958.4 1224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g class="pf-pins"></g>
+        <g class="pf-sparks"><path d="M1330 560l10 46 46 10-46 10-10 46-10-46-46-10 46-10z"/><path d="M1180 90l6 30 30 6-30 6-6 30-6-30-30-6 30-6z"/><path d="M880 800l5 22 22 5-22 5-5 22-5-22-22-5 22-5z"/></g>
+      </svg>
+    </div>
+    <svg class="pf-flat" viewBox="-259.2 -162 1958.4 1224" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="pf-person" transform="translate(1080 380) scale(.82)"><g class="pf-body"><rect x="-82" y="80" width="164" height="215" rx="30"/><rect x="-128" y="92" width="40" height="205" rx="20"/><rect x="88" y="92" width="40" height="205" rx="20"/><rect x="-74" y="250" width="66" height="250" rx="33"/><rect x="8" y="250" width="66" height="250" rx="33"/></g></g><g class="pf-boom"></g><g class="pf-tag"><rect x="948" y="296" width="264" height="520"/><text x="948" y="286">PERSON 01 · ASTER</text></g></svg>
+    </div><h3 id="profile-title" class="pf-sr">Profile</h3>
+    <ul class="pf-facts pf-sr">
+      <li data-k="01 ROLE">Game Designer</li>
+      <li data-k="02 NOW · PASADENA">2024—2028 · ArtCenter College of Design</li>
+      <li data-k="03 BEFORE · NEW YORK">2022—2023 · School of Visual Arts</li>
+      <li data-k="04 ENGINES">Unity · Unreal</li>
+      <li data-k="05 3D">Maya · Blender</li>
+      <li data-k="06 STORY + CODE">Twine · Vibecoding</li>
+    </ul>
+  </div>
+</div><div class="scene-hold" aria-hidden="true"></div></section>
+<section class="about-ch ch-route section" id="experience" aria-labelledby="route-title"><div class="ch-panel scene-panel rt-stage" data-pin>
+  <div class="rt-track">
+    <h3 id="route-title" class="rt-title">Experience.</h3>
+    <svg class="rt-line" aria-hidden="true"></svg>
+    <ol class="rt-stops">
+      <li class="rt-stop"><span class="rt-n">01</span><h4>Honor of Kings</h4><p>Tencent · TiMi L1 Studio. Designed and built three event-mode demos over 12 playtested iterations, and reviewed unreleased features with system notes.</p><span class="rt-meta">System Design Intern · 2026.05 – 2026.09</span></li>
+      <li class="rt-stop"><span class="rt-n">02</span><h4>Gutang Animation</h4><p>Guangzhou. Learned the VFX pipeline and tools on production work, and followed ad mini games from pitch to launch.</p><span class="rt-meta">VFX · Tech Art Intern · 2025.07 – 2025.08</span></li>
+      <li class="rt-stop"><span class="rt-n">03</span><h4>Qixun Xinyou</h4><p>Shenzhen. Functional and playtest QA on <i>Cooking City</i> and <i>Pirates Outlaws</i>, reporting issues across version builds.</p><span class="rt-meta">QA Tester Intern · 2019.12</span></li>
+    </ol>
+  </div>
+</div><div class="scene-hold rt-hold" aria-hidden="true"></div></section>
+<section class="contact section" id="contact" aria-labelledby="contact-title"><div class="wrap contact-wrap"><div class="contact-content scene-panel"><div class="standing"><h2 id="contact-title" data-type-reveal>Let’s talk games<span class="heading-dot">.</span></h2><p class="contact-note">About a project, an idea, or working together.</p></div><div class="contact-list standing" aria-label="Contact details"><div><span>EMAIL</span><span>Email coming soon</span><b>↗</b></div><div><span>ITCH.IO</span><a href="https://zwang65.itch.io/">Artoria on itch.io</a><b>↗</b></div><div><span>GITHUB</span><span>Profile coming soon</span><b>↗</b></div></div></div><footer class="closing scene-panel"><span>Aster’s Station</span><a href="#top">Back to screen ↑</a><span>Games & development notes</span></footer><div class="credits scene-panel" aria-labelledby="credits-title"><div class="standing"><h3 id="credits-title">Acknowledgements</h3><p>"Nostalgia Loop 2 (Beneath the Stars)" by Dylan Kelk/SilverIllusionist (Freesound).</p><p><a href="https://sketchfab.com/3d-models/nixie-tube-draft-d56c63d365f6429780f92acc5d45bc20">Nixie Tube draft</a> by <a href="https://sketchfab.com/panmax">Pan Max</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted as a five-tube video counter.</p></div></div></div></section>
+</div></div></main>
+<dialog id="work-dialog" class="pack-focus" aria-labelledby="card-detail-title">
+  <div class="card-inspect">
+    <div class="inspect-shade" aria-hidden="true"></div>
+    <div class="inspect-lift"><div class="inspect-turn">
+      <div class="inspect-front" aria-hidden="true" inert></div>
+      <article class="inspect-back">
+        <div class="inspect-trim"><span class="inspect-issue"></span><button type="button" class="inspect-close" aria-label="Back to cards">×</button></div>
+        <div class="inspect-reading" tabindex="0" role="region" aria-labelledby="inspect-title">
+          <div class="inspect-content">
+            <div class="inspect-image" aria-hidden="true"><img alt=""></div>
+            <div class="inspect-copy">
+              <h2 id="inspect-title"></h2>
+              <div class="inspect-description"></div>
+              <dl class="inspect-facts"></dl>
+            </div>
+          </div>
+          <section class="inspect-notes" hidden><h3>Development notes</h3><div></div></section>
+        </div>
+        <footer class="inspect-footer"><span>group projects</span><a class="inspect-link" target="_blank" rel="noopener noreferrer">View on itch.io <span aria-hidden="true">↗</span></a></footer>
+      </article>
+    </div></div>
+  </div>
+  <div class="pack-focus-bar"><h2 id="card-detail-title"></h2><button id="close-work" type="button">Back to cards</button></div>
+  <div class="pack-detail">
+    <div class="pack-detail-media">
+      <video id="card-detail-video" controls muted loop playsinline preload="metadata"></video>
+      <img id="project-cover" alt="" decoding="async" hidden>
+      <p id="card-detail-status" role="status" hidden></p>
+    </div>
+    <div id="project-info" hidden>
+      <a id="project-link" target="_blank" rel="noopener noreferrer" hidden>View on itch.io</a>
+      <div id="project-description"></div>
+    </div>
+  </div>
+</dialog>
+<noscript><p class="noscript-note">Character animation requires JavaScript. Projects and descriptions are still available.</p></noscript>
+</body></html>
