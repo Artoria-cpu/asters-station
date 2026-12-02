@@ -78,6 +78,13 @@ function motionScene(){
       setAttribute(name,property){this.attributes.set(name,property);},removeAttribute(name){this.attributes.delete(name);},
       append(...items){for(const item of items){item.remove();item.parentNode=item.offsetParent=this;this.children.push(item);}},
       prepend(...items){for(const item of items.reverse()){item.remove();item.parentNode=item.offsetParent=this;this.children.unshift(item);}},
+      before(...items){
+        const parent=this.parentNode;
+        if(!parent)return;
+        for(const item of items){
+          item.remove();item.parentNode=item.offsetParent=parent;parent.children.splice(parent.children.indexOf(this),0,item);
+        }
+      },
       after(...items){
         const parent=this.parentNode;
         if(!parent)return;
@@ -110,10 +117,10 @@ test('scrubbing the pack back across the handoff restores the same light and car
   const scene=motionScene(),animation=createPackMotion({...scene,scrub:true});
   const sample=()=>[scene.rig['--tear-gap'],scene.rig['--interior-light'],scene.stack.y,scene.cards[0].x,scene.cards[0].opacity];
   try{
-    animation.seek(.81);const dealt=sample();assert.equal(scene.reads,9);
+    animation.seek(.81);const dealt=sample();assert.equal(scene.reads,11);
     animation.seek(.40);const slit=sample();assert.notEqual(slit[0],dealt[0]);assert.equal(slit[4],0);
     animation.seek(.81);assert.deepEqual(sample(),dealt);
-    animation.seek(.40);assert.deepEqual(sample(),slit);assert.equal(scene.reads,9);
+    animation.seek(.40);assert.deepEqual(sample(),slit);assert.equal(scene.reads,11);
     animation.seek(0);assert.equal(scene.rig['--tear-gap'],0);
   }finally{animation.cancel();gsap.ticker.sleep();}
 });
@@ -121,26 +128,32 @@ test('scrubbing the pack back across the handoff restores the same light and car
 test('real cards hand off in the current scene plane, keep their parents and end in the opened CSS state',async()=>{
   const scene=motionScene(),motion=createPackMotion(scene);
   try{
-    assert.equal(scene.reads,0,'creation does not cache viewport rectangles that will age as the scene bends');
+    assert.equal(scene.reads,2,'only the foil and room are measured for the opening spotlight');
     assert.equal(scene.pack.parentNode,scene.camera);assert(scene.cards.every(card=>card.parentNode===scene.deck));
     assert(scene.rig.querySelector('.pack-card-spill'));assert.equal(scene.deck.inert,true);
     assert.equal(scene.camera.children[0].className,'pack-dim');
-    assert.equal(scene.camera.children[scene.camera.children.indexOf(scene.pack)+1].className,'pack-spot');
+    const floor=scene.camera.children[scene.camera.children.indexOf(scene.pack)-1],spot=scene.camera.children[scene.camera.children.indexOf(scene.pack)+1];
+    const pool=scene.rig.querySelector('.pack-body').querySelector('.pack-spot-pool');
+    assert.equal(floor.className,'pack-spot-floor');assert.equal(spot.className,'pack-spot');
+    assert(pool&&spot.querySelector('.ps-beam'));
+    assert.equal(spot.style['--px'],'950px');assert.equal(spot.style['--py'],'224px');
+    assert.equal(floor.style['--fx'],'950px');assert.equal(floor.style['--fy'],'280px');
     assert(scene.rig.querySelector('.pack-burst'));assert(scene.rig.querySelector('.pack-glint'));
     scene.project(({x,y})=>{const z=1+x*.0003+y*.0006;return {x:45+(x*.86+y*.13)/z,y:-240+(y*.78-x*.05)/z};});
     const timeline=gsap.getTweensOf(scene.cards[0]).map(tween=>tween.parent).find(parent=>parent?.labels?.deal===PACK_RELEASE);
     assert(timeline);timeline.time(1.2,false);
+    assert([spot,pool,floor].every(effect=>effect.opacity===1));
     assert.notEqual(scene.screen.x,0);assert.equal(scene.stage.x,0);assert.equal(scene.rig.querySelector('.pack-body').transformOrigin,'50% 0%','the top edge remains in the same frame as the illuminated mouth');
     timeline.time(PACK_RELEASE,false);
-    assert.equal(scene.reads,9,'handoff batches the current plane and source corners into one read pass');
+    assert.equal(scene.reads,11,'handoff takes nine fresh reads after the two spotlight measurements');
     scene.cards.forEach(card=>{
       assert(Math.abs(card.x+scene.deck.offsetLeft+card.offsetLeft+card.offsetWidth/2-1025)<1e-6);
       assert(Math.abs(card.y+scene.deck.offsetTop+card.offsetTop+card.offsetHeight/2-(180+58+scene.stack.y+137))<1e-6);
     });
-    timeline.time(2.7,false);assert.equal(scene.reads,9,'card travel has no per-frame DOM measurements');
+    timeline.time(2.7,false);assert.equal(scene.reads,11,'card travel has no per-frame DOM measurements');
     motion.finish();await motion.finished;
     assert(scene.pack.attributes.has('data-pack-opened'));assert.equal(scene.pack.visibility,'visible');assert.equal(scene.stage.style.transform,'world-projection');
-    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
+    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-spot-pool','pack-spot-floor','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
     assert.equal(scene.stack.children.length,0);
     assert(scene.cards.every(card=>card.parentNode===scene.deck&&card.opacity===1&&card.x===0&&card.y===0));
     assert(scene.deck.hidden);assert.equal(scene.deck.style.visibility,'');assert.equal(scene.deck.style.overflow,'auto');assert.equal(scene.deck.inert,false);assert.equal(scene.screen.x,0);assert.equal(scene.screen.y,0);
@@ -186,7 +199,7 @@ test('cancel restores the sealed scene and removes effects without leaving timer
     motion.cancel();await motion.finished;
     assert(!scene.pack.attributes.has('data-pack-opened'));assert.equal(scene.rig.rotationX,45);
     assert.equal(scene.camera.x,0);assert.equal(scene.camera.y,0);assert.equal(scene.camera.scaleX,1);assert.equal(scene.stage.style.transform,'world-projection');
-    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
+    for(const name of ['pack-burst','pack-glint','pack-dim','pack-spot','pack-spot-pool','pack-spot-floor','pack-deal-reflection'])assert.equal(scene.stage.querySelector('.'+name),null,name);
     assert.equal(scene.listeners.size,0);
     assert.equal(gsap.getTweensOf([scene.rig,scene.camera,...scene.cards]).length,0);motion.finish();motion.reset();
     assert(!scene.pack.attributes.has('data-pack-opened'));

@@ -145,3 +145,45 @@ dialog .card-inspect{--inspect-accent:#b1d8d0!important}
   .pack-deck>button.game-card:nth-child(7){grid-column:3/span 4}
 }
 @media(max-width:760px){.pack-deck>button.game-card:nth-child(5){grid-column:span 4}}
+
+/* Warm white light escapes the mouth. The foil and cards carry the moving iridescent highlights. */
+.pack-section .pack-shell{
+  --lining:repeating-linear-gradient(calc(108deg + var(--burst-turn,0) * 1.6deg),#ffc9e0c4 0,#ffe7b8c4 6%,#c6f2dcc4 12%,#bfe4f7c4 18%,#d9cdf7c4 24%,#ffc9e0c4 30%),
+    linear-gradient(165deg,#f4f6f7,#c3cbcf 55%,#e8eced)}
+.pack-section .pack-card-spill{mix-blend-mode:screen;filter:none}
+.pack-burst{width:120%;aspect-ratio:1.35;
+  background:
+    radial-gradient(closest-side,#fffef8 0 9%,#fff8e6e0 20%,#fff4dc80 38%,#fff4dc00 62%),
+    radial-gradient(closest-side,#0000 50%,#ffd3ea26 57%,#fff1c426 61%,#c8f2ff26 65%,#0000 73%);
+  -webkit-mask-image:linear-gradient(#000 0 50%,#0007 55%,transparent 62%);mask-image:linear-gradient(#000 0 50%,#0007 55%,transparent 62%);
+  filter:blur(clamp(6px,.9vw,12px))}
+.pack-section .pack-deal-reflection{mix-blend-mode:screen;
+  background:linear-gradient(118deg,#fff0 18%,#ffd6ea8c 32%,#fff7e8e6 42%,#cff3ff8c 52%,#fff0 66%),
+    repeating-linear-gradient(100deg,#ffd1e333 0,#fff0c433 9%,#cdf4e333 18%,#c9e7fb33 27%,#ffd1e333 36%);
+  -webkit-mask-image:none;mask-image:none}
+.pack-glint{background:linear-gradient(105deg,#0000 calc(var(--glint,-.35) * 100% - 20%),#ffd6ea40 calc(var(--glint,-.35) * 100% - 9%),#fffef4e0 calc(var(--glint,-.35) * 100%),#cdf2ff40 calc(var(--glint,-.35) * 100% + 8%),#0000 calc(var(--glint,-.35) * 100% + 19%))}
+
+/* ── the spotlight, lit in three dimensions: the light falls from above and in front of the pack. Its cone
+   (brightest along the axis, where it crosses the most haze) runs down onto the pack and fades out over the top
+   half of the foil, as if stopped by it; the foil is lit from the top and falls off toward the bottom; and the
+   light that misses the pack lands on the floor beneath it, where the pack's shadow sits. ── */
+.pack-spot{left:calc(var(--px) - var(--pw) * .66);top:0;width:calc(var(--pw) * 1.32);height:var(--sh2,var(--py));
+  rotate:3deg;transform-origin:50% 100%;translate:none;z-index:3;background:none;clip-path:none;filter:none;mix-blend-mode:screen;
+  -webkit-mask-image:linear-gradient(#0000 0,#000 16%,#000 calc(var(--fade,70) * 1%),#0000 100%);mask-image:linear-gradient(#0000 0,#000 16%,#000 calc(var(--fade,70) * 1%),#0000 100%)}
+.pack-spot>b{position:absolute;pointer-events:none}
+.ps-beam{inset:0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+  background:linear-gradient(90deg,#fff3d600 0,#fff3d60f 10%,#fff4d82e 32%,#fff7e44d 50%,#fff4d82e 68%,#fff3d60f 90%,#fff3d600 100%)}
+.ps-beam::after{content:'';position:absolute;inset:0;opacity:.75;
+  background:radial-gradient(1.2px 1.2px at 20% 30%,#fff 50%,#0000),radial-gradient(1px 1px at 70% 60%,#fff 50%,#0000),radial-gradient(1.6px 1.6px at 45% 80%,#fffbe9 50%,#0000),
+    radial-gradient(1px 1px at 85% 15%,#fff 50%,#0000),radial-gradient(1.3px 1.3px at 35% 55%,#fff 50%,#0000);
+  background-size:90px 120px,130px 150px,110px 170px,150px 110px,170px 140px;animation:ps-dust 14s linear infinite}
+@keyframes ps-dust{to{background-position:30px 120px,-40px 150px,20px 170px,-30px 110px,40px 140px}}
+@media (prefers-reduced-motion:reduce){.ps-beam::after{animation:none}}
+/* Light on the foil: strong at the top edge, gone by the bottom, which drops a little into shade. */
+.pack-spot-pool{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;
+  background:linear-gradient(180deg,#fff6dc8c 0,#fff4d84d 14%,#fff2d41f 42%,#fff2d400 66%)}
+.pack-spot-pool::after{content:'';position:absolute;inset:0;border-radius:inherit;mix-blend-mode:multiply;
+  background:linear-gradient(180deg,#0000 55%,#1d2a2459 100%)}
+/* The floor beneath the pack, lit where the cone lands. */
+.pack-spot-floor{position:absolute;left:var(--fx);top:var(--fy);width:calc(var(--fw) * 2.1);height:calc(var(--fw) * .55);translate:-50% -50%;opacity:0;pointer-events:none;
+  border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff6de99 0,#fff3d666 50%,#fff1cf26 80%,#fff1cf00 100%)}
