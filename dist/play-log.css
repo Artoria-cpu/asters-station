@@ -16,7 +16,7 @@
 .pl-eyebrow{grid-area:eyebrow;position:relative;z-index:1;margin:0;font:700 clamp(12px,.9vw,15px)/1 "JetBrains Mono","Courier New",monospace;letter-spacing:.22em}
 .pl-title{grid-area:title;position:relative;z-index:1;margin:0 0 0 -.04em;font:400 clamp(130px,24vw,430px)/.8 Anton,Impact,'Arial Narrow',sans-serif;letter-spacing:-.015em;text-transform:uppercase}
 :root:lang(zh-CN) .pl-title{font:900 clamp(110px,19vw,340px)/.95 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;letter-spacing:-.04em}
-.pl-line{display:block;overflow:hidden;padding-bottom:.02em}
+.pl-line{display:block;overflow:hidden;white-space:nowrap;padding-bottom:.02em}
 :root:lang(zh-CN) .pl-line{padding:.06em 0 .1em;margin-bottom:-.12em}
 .pl-line+.pl-line{margin-left:.9em}
 .pl-ch{display:inline-block;transform:translateY(105%) rotate(6deg);transition:transform .9s var(--pl-ease);transition-delay:calc(var(--d) * 55ms)}
@@ -91,6 +91,7 @@
 @media(max-width:860px){
   .pl-head{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "stickers" "lead" "most" "chips"}
   .pl-title{font-size:clamp(96px,30vw,220px)}
+  .pl-line+.pl-line{margin-left:0;text-align:right}
   .pl-stickers{grid-area:stickers;position:relative;right:auto;top:auto;flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:-10px}
   .pl-sticker.s-b{margin-right:0}
   .pl-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name stamp" "hours ach";gap:10px 14px}
