@@ -135,13 +135,28 @@ export function createPackMotion({pack,stage,deck,cards,rig=pack.querySelector('
   const planeCorners=markers(plane),stackCorners=markers(stack);
   inserts.forEach(insert=>element(insert,'pack-card-spill'));
   element(rig,'pack-burst');element(body,'pack-glint');
-  // Darkness around the pack and the spotlight on it, laid in the scene behind / over the pack.
-  const dim=doc.createElement('i'),spot=doc.createElement('i');dim.className='pack-dim';spot.className='pack-spot';
-  for(const node of [dim,spot]){node.setAttribute('aria-hidden','true');transient.push(node);}
-  plane.prepend(dim);pack.after(spot);
+  const dim=element(plane,'pack-dim'),spot=element(plane,'pack-spot'),floor=element(plane,'pack-spot-floor');
+  plane.prepend(dim);pack.before(floor);pack.after(spot);
+  const beam=doc.createElement('b');beam.className='ps-beam';spot.append(beam);
+  const pool=element(body,'pack-spot-pool');
+
+  // Aim the three light surfaces at the tilted foil, measuring once before the opening starts.
   const at=layoutPoint(pack,plane),packW=pack.offsetWidth||260,packH=pack.offsetHeight||380;
-  {const w=packW,h=packH;
-    for(const node of [dim,spot]){node.style.setProperty('--px',(at.x+w/2)+'px');node.style.setProperty('--py',(at.y+h*.45)+'px');node.style.setProperty('--pw',w+'px');node.style.setProperty('--ph',h+'px');}}
+  const room=plane.getBoundingClientRect(),foil=body.getBoundingClientRect();
+  let left=at.x,top=at.y,width=packW,height=packH;
+  if(room.width>0&&room.height>0&&foil.width>0&&foil.height>0){
+    const scaleX=plane.offsetWidth/room.width,scaleY=plane.offsetHeight/room.height;
+    left=(foil.left-room.left)*scaleX;top=(foil.top-room.top)*scaleY;
+    width=foil.width*scaleX;height=foil.height*scaleY;
+  }
+  const center=left+width/2,beamHeight=top+height*.55;
+  for(const node of [dim,spot]){
+    node.style.setProperty('--px',center+'px');node.style.setProperty('--py',(top+height*.44)+'px');
+    node.style.setProperty('--pw',width+'px');node.style.setProperty('--ph',height+'px');
+  }
+  spot.style.setProperty('--sh2',beamHeight+'px');
+  spot.style.setProperty('--fade',String(100*top/Math.max(1,beamHeight)));
+  floor.style.setProperty('--fx',center+'px');floor.style.setProperty('--fy',(top+height)+'px');floor.style.setProperty('--fw',width+'px');
   let timeline,context,observer,settled=false,resetDone=false,resolve;
   const finished=new Promise(yes=>{resolve=yes;});
   function restore(){
@@ -191,7 +206,7 @@ export function createPackMotion({pack,stage,deck,cards,rig=pack.querySelector('
       });
     };
     const cardReflections=flights.map(card=>element(card,'pack-deal-reflection'));
-    timeline=createPackTimeline({rig,tear:rig.querySelector('.pack-tear'),body,stack,inserts,flights,arcForCard:(i,gain)=>cardArcPercent(arcs[i].y,arcs[i].height,arcs[i].rise*gain),extract:Math.max(38,(pack.offsetHeight||360)*.23),handoff,onComplete:complete,screen,camera,cardReflections,headroom,dim,spot});
+    timeline=createPackTimeline({rig,tear:rig.querySelector('.pack-tear'),body,stack,inserts,flights,arcForCard:(i,gain)=>cardArcPercent(arcs[i].y,arcs[i].height,arcs[i].rise*gain),extract:Math.max(38,(pack.offsetHeight||360)*.23),handoff,onComplete:complete,screen,camera,cardReflections,headroom,dim,spot:[spot,pool,floor]});
   });
   if(scrub){
     let handedOff=false;

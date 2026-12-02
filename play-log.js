@@ -115,76 +115,103 @@ export function initPlayLog(section){
   if(!section)return;
   const doc=section.ownerDocument,host=section.querySelector('[data-playlog]');
   if(!host)return;
-  let shelf='all';
+  const win=doc.defaultView,reduce=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  let shelf='all',observer=null;
   const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   const L=pair=>tr(pair[0],pair[1],doc);
   const counted=games.filter(x=>typeof x.hours==='number');
   const totalHours=Math.round(counted.reduce((a,x)=>a+x.hours,0));
   const perfects=games.filter(x=>x.perfect).length;
   const maxH=Math.max(...counted.map(x=>x.hours));
-  function row(x){
+  const top=counted.reduce((a,x)=>x.hours>a.hours?x:a);
+  const fmtH=h=>h%1?h.toFixed(1):String(h);
+  // Things that come in as they reach the screen: rows rise, bars fill, numbers count up.
+  const watch=n=>{if(reduce||!observer){n.classList.add('is-in');return;}observer.observe(n);};
+  function countUp(node){
+    const end=+node.dataset.count,dec=node.dataset.dec|0,suffix=node.dataset.suffix||'';
+    if(reduce||!end){node.textContent=end.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffix;return;}
+    const t0=win.performance.now(),dur=900;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;node.textContent=(end*e).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suffix;if(k<1)win.requestAnimationFrame(step);};
+    win.requestAnimationFrame(step);
+  }
+  function row(x,i){
     const zh=isChinese(doc),li=el('li','pl-row'+(x.perfect?' is-perfect':''));
+    li.style.setProperty('--i',String(i%12));
     const name=el('div','pl-name');
     name.append(el('b','',zh?x.zh:x.en));
-    if(x.zh!==x.en)name.append(el('span','pl-alt',zh?x.en:x.zh));
-    const tags=el('div','pl-tags',x.tags.map(k=>L(T[k])).join(' · '));
+    const sub=[x.zh!==x.en?(zh?x.en:x.zh):null,x.tags.map(k=>L(T[k])).join(' / ')].filter(Boolean);
+    name.append(el('span','pl-sub',sub.join('  ·  ')));
+    if(x.note)name.append(el('span','pl-note',L(x.note)));
     const hours=el('div','pl-hours');
     if(typeof x.hours==='number'){
       const bar=el('i','pl-bar');bar.style.setProperty('--w',(Math.sqrt(x.hours/maxH)*100).toFixed(1)+'%');
-      hours.append(bar,el('span','pl-h',(x.hours%1?x.hours.toFixed(1):x.hours)+tr(' h',' 小时',doc)));
-    }else hours.append(el('span','pl-h pl-h--none',tr('—','—',doc)));
+      const n=el('span','pl-h',fmtH(x.hours));n.dataset.count=String(x.hours);n.dataset.dec=x.hours%1?'1':'0';
+      hours.append(bar,n,el('small','',tr('h','小时',doc)));
+    }else hours.append(el('span','pl-h pl-h--none','—'));
     const ach=el('div','pl-ach');
     if(x.ach){
-      const p=x.ach[0]/x.ach[1];
-      const meter=el('i','pl-meter');meter.style.setProperty('--p',(p*100).toFixed(1)+'%');
-      ach.append(meter,el('span','pl-a',x.ach[0]+'/'+x.ach[1]));
+      const meter=el('i','pl-meter');meter.style.setProperty('--p',(x.ach[0]/x.ach[1]*100).toFixed(1)+'%');
+      ach.append(el('span','pl-a',x.ach[0]+' / '+x.ach[1]),meter);
     }
-    const note=el('div','pl-note',x.note?L(x.note):'');
-    li.append(name,tags,hours,ach,note);
-    if(x.perfect)li.append(el('span','pl-stamp',tr('100%','全成就',doc)));
+    li.append(name,hours,ach);
+    if(x.perfect){const st=el('span','pl-stamp',tr('100%','全成就',doc));st.style.setProperty('--r',((i*37%15)-10)+'deg');li.append(st);}
     return li;
   }
   function render(){
+    observer?.disconnect();
+    observer=reduce||!('IntersectionObserver' in win)?null:new win.IntersectionObserver(entries=>{
+      for(const e of entries){if(!e.isIntersecting)continue;e.target.classList.add('is-in');observer.unobserve(e.target);
+        e.target.querySelectorAll('[data-count]').forEach(countUp);}
+    },{rootMargin:'0px 0px -8% 0px',threshold:.12});
     host.replaceChildren();
+    const zh=isChinese(doc);
+    // The poster: a huge title set across the sheet, a giant outlined number behind it, and stickers stuck on top.
     const head=el('header','pl-head');
+    const ghost=el('span','pl-ghost',totalHours.toLocaleString('en-US'));
+    ghost.setAttribute('aria-hidden','true');head.append(ghost);
+    const eyebrow=el('p','pl-eyebrow',tr('ABOUT · 04 — EVERYTHING I PLAYED','关于 · 04 —— 我玩过的一切',doc));
     const title=el('h3','pl-title');title.id='playlog-title';
-    title.append(el('span','pl-eyebrow',tr('ABOUT · 04','关于 · 04',doc)),doc.createTextNode(tr('Play Log.','游玩记录',doc)));
-    const lead=el('p','pl-lead',tr('Every game I have played and kept a record of: how long, how far, and which ones I finished to the last achievement.','我玩过并记录下来的游戏：玩了多久、走到哪一步，以及哪些打到了全成就。',doc));
-    const stats=el('dl','pl-stats');
-    for(const [n,l] of [[games.length,['games','游戏']],[totalHours.toLocaleString('en-US')+'+',['hours logged','记录时长（小时）']],[perfects,['perfect runs','全成就']]]){
-      const d=el('div','pl-stat');d.append(el('dt','',L(l)),el('dd','',String(n)));stats.append(d);
-    }
-    const shelves=el('div','pl-shelves');
+    title.setAttribute('aria-label',tr('Play Log.','游玩记录',doc));
+    const words=zh?['游玩','记录']:['PLAY','LOG.'];
+    words.forEach((w,wi)=>{const line=el('span','pl-line');[...w].forEach((ch,ci)=>{const c=el('span','pl-ch',ch);c.style.setProperty('--d',String(wi*4+ci));line.append(c);});title.append(line);});
+    const stickers=el('div','pl-stickers');
+    const stk=(cls,big,small,count,suffix='')=>{const s=el('div','pl-sticker '+cls);const b=el('b','',big);if(count!=null){b.dataset.count=String(count);b.dataset.suffix=suffix;}s.append(b,el('span','',small));return s;};
+    stickers.append(
+      stk('s-a','0',tr('games logged','款游戏',doc),games.length),
+      stk('s-b','0',tr('hours on the clock','小时游玩时长',doc),totalHours,'+'),
+      stk('s-c','★ 0',tr('perfect runs','款全成就',doc),null));
+    stickers.lastChild.querySelector('b').textContent='★ '+perfects;
+    const most=el('div','pl-most');
+    most.append(el('span','',tr('MOST PLAYED','玩得最久',doc)),el('b','',zh?top.zh:top.en),el('em','',fmtH(top.hours)+tr(' h',' 小时',doc)));
+    const lead=el('p','pl-lead',tr('Every game I have played and kept a record of: how long, how far, and which ones I took to the last achievement.','我玩过并记录下来的每一款游戏：玩了多久、走到哪一步，以及哪些一路打到了最后一个成就。',doc));
     const chips=el('div','pl-chips');chips.setAttribute('role','group');chips.setAttribute('aria-label',tr('Filter by genre','按类型筛选',doc));
     for(const key of ['all',...ORDER]){
       const b=el('button','pl-chip',key==='all'?tr('All','全部',doc):L(S[key]));b.type='button';
       b.dataset.shelf=key;b.setAttribute('aria-pressed',String(shelf===key));
-      if(key!=='all')b.append(el('small','',' '+games.filter(x=>x.s===key).length));
+      b.append(el('small','',String(key==='all'?games.length:games.filter(x=>x.s===key).length)));
       b.addEventListener('click',()=>{
         if(shelf===key)return;
         shelf=key;
-        for(const chip of chips.children)chip.setAttribute('aria-pressed',String(chip.dataset.shelf===key));
-        drawShelves(shelves);
+        for(const chip of chips.children)chip.setAttribute('aria-pressed',String(chip.dataset.shelf===shelf));
+        for(const group of shelves.children)group.hidden=shelf!=='all'&&group.dataset.shelf!==shelf;
       });
       chips.append(b);
     }
-    head.append(title,lead,stats,chips);
-    const legend=el('div','pl-legend');
-    legend.append(el('span','',tr('Game','游戏',doc)),el('span','',tr('Genre','类型',doc)),el('span','',tr('Hours','时长',doc)),el('span','',tr('Achievements','成就',doc)),el('span','',tr('Notes','备注',doc)));
-    host.append(head,legend,shelves);
-    drawShelves(shelves);
-  }
-  function drawShelves(shelves){
-    const groups=doc.createDocumentFragment();
+    head.append(eyebrow,title,stickers,most,lead,chips);
+    host.append(head);
+    watch(head);
+    const shelves=el('div','pl-shelves');
     for(const key of ORDER){
-      if(shelf!=='all'&&shelf!==key)continue;
       const list=games.filter(x=>x.s===key);
-      const group=el('section','pl-shelf');
-      const h=el('h4','pl-shelf-title',L(S[key]));h.append(el('small','',String(list.length).padStart(2,'0')));
-      const ol=el('ol','pl-list');ol.append(...list.map(row));
-      group.append(h,ol);groups.append(group);
+      const group=el('section','pl-shelf');group.dataset.shelf=key;group.hidden=shelf!=='all'&&shelf!==key;
+      const h=el('h4','pl-shelf-title');
+      h.append(el('span','pl-shelf-no',String(ORDER.indexOf(key)+1).padStart(2,'0')),el('span','pl-shelf-name',L(S[key])),el('span','pl-shelf-count',list.length+tr(' games',' 款',doc)));
+      const ol=el('ol','pl-list');list.forEach((x,i)=>ol.append(row(x,i)));
+      group.append(h,ol);shelves.append(group);
+      watch(h);ol.querySelectorAll('.pl-row').forEach(watch);
     }
-    shelves.replaceChildren(groups);
+    host.append(shelves);
+    if(reduce||!observer)host.querySelectorAll('[data-count]').forEach(countUp);
   }
   render();
   onLanguageChange(render,doc);

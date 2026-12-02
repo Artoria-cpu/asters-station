@@ -5,7 +5,7 @@ import { initScreenLens, setScreenLens, screenContentPoint, screenSourcePoint, s
 import { createCharacter, characterViewport } from './character.js?v=72';
 import { bindCharacterDrag } from './character-drag.js?v=65';
 import { createCrt } from './crt.js?v=45';
-import { createGamePack } from './game-pack.js?v=131';
+import { createGamePack } from './game-pack.js?v=134';
 import { packCards } from './pack-projects.js?v=119';
 import { mountPackFoil } from './pack-foil.js?v=94';
 import { createPackAssembly } from './game-pack-assembly.js?v=96';
