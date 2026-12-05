@@ -1,14 +1,16 @@
 /* About, page 4: the play log, set as a poster. White sheet, cobalt ink (carried on from the internship page),
    a title as big as the sheet allows, a giant outlined number behind it, stickers stuck over it; then the shelves
    of games, each opened by a cobalt band. Everything comes in as it reaches the screen. */
-.playlog .pl-wrap{padding-top:clamp(70px,9vh,120px);padding-bottom:clamp(50px,7vh,90px)}
-.pl-sheet{--pl-ink:#3a34ee;--pl-tint:#3a34ee12;--pl-line:#3a34ee24;--pl-ease:cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;
-  padding:clamp(26px,4vw,76px);border-radius:clamp(14px,1.4vw,26px);background:#fff;color:var(--pl-ink);font:500 17px/1.45 Barlow,'Arial Narrow',Arial,sans-serif}
+/* Pure white, so it runs straight on from the internship page above with no seam. */
+.playlog,.about-ch.ch-route{background:#fff}
+.playlog .pl-wrap{padding-top:clamp(40px,6vh,90px);padding-bottom:clamp(60px,9vh,120px)}
+.pl-sheet{--pl-ink:#3a34ee;--pl-tint:#3a34ee12;--pl-line:#3a34ee24;--pl-ease:cubic-bezier(.2,.8,.2,1);position:relative;overflow:clip;overflow-clip-margin:40px;
+  padding:0 clamp(0px,1.5vw,30px);border-radius:0;background:#fff;color:var(--pl-ink);font:500 17px/1.45 Barlow,'Arial Narrow',Arial,sans-serif}
 :root:lang(zh-CN) .pl-sheet{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",Barlow,sans-serif}
 
 /* ── the poster ── */
-.pl-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);grid-template-areas:"eyebrow eyebrow" "title title" "stickers stickers" "lead most" "chips chips";
-  gap:clamp(14px,2vw,30px) clamp(24px,4vw,70px);margin-bottom:clamp(40px,6vw,96px)}
+.pl-head{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.62fr);grid-template-areas:"eyebrow eyebrow" "title title" "stickers stickers" "lead most";
+  gap:clamp(14px,2vw,30px) clamp(24px,4vw,70px);margin-bottom:0}
 .pl-ghost{position:absolute;z-index:0;right:-.06em;top:.02em;font:400 clamp(160px,30vw,520px)/.8 Anton,Impact,sans-serif;letter-spacing:-.02em;
   color:transparent;-webkit-text-stroke:2px #3a34ee2e;pointer-events:none;user-select:none;
   transform:translateY(8%);opacity:0;transition:opacity 1.2s ease .2s,transform 1.6s var(--pl-ease) .2s}
@@ -37,7 +39,7 @@
 .pl-most b{display:block;margin-top:.35em;font:700 clamp(20px,1.7vw,28px)/1.1 Barlow,Arial,sans-serif}
 .pl-most em{display:block;margin-top:.15em;font:400 clamp(34px,3vw,52px)/1 Anton,Impact,sans-serif;font-style:normal}
 .pl-lead{grid-area:lead;position:relative;z-index:1;max-width:30em;margin:0;font-size:clamp(19px,1.5vw,25px);line-height:1.4}
-.pl-chips{grid-area:chips;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}
+.pl-chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:10px}
 .pl-chip{display:inline-flex;align-items:baseline;gap:.45em;padding:.55em 1em .6em;border:0;border-radius:999px;background:var(--pl-tint);color:inherit;
   font:600 clamp(15px,1.05vw,17px)/1 Barlow,Arial,sans-serif;cursor:pointer;transition:background .15s,color .15s,transform .15s}
 :root:lang(zh-CN) .pl-chip{font-family:inherit}
@@ -46,9 +48,60 @@
 .pl-chip[aria-pressed=true]{background:var(--pl-ink);color:#fff}
 .pl-chip:focus-visible{outline:2px solid var(--pl-ink);outline-offset:2px}
 /* Head elements fade up after the title. */
-.pl-eyebrow,.pl-most,.pl-lead,.pl-chips{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .8s var(--pl-ease)}
-.pl-lead{transition-delay:.45s}.pl-most{transition-delay:.6s}.pl-chips{transition-delay:.75s}
-.pl-head.is-in :is(.pl-eyebrow,.pl-most,.pl-lead,.pl-chips){opacity:1;transform:none}
+.pl-eyebrow,.pl-most,.pl-lead{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .8s var(--pl-ease)}
+.pl-lead{transition-delay:.45s}.pl-most{transition-delay:.6s}
+.pl-head.is-in :is(.pl-eyebrow,.pl-most,.pl-lead){opacity:1;transform:none}
+
+/* ── the envelope ──
+   An outlined envelope under the poster. Closed: the cobalt flap points down to a wax seal, the back folds show
+   faintly. Open: the flap swings up over the top edge (its pale inside showing) and the letter slides out. */
+.pl-env{--fh:clamp(84px,10vw,170px);--ew:2px;position:relative;margin-top:clamp(40px,5vw,80px);min-height:calc(var(--fh) * 1.9);
+  border:var(--ew) solid var(--pl-ink);border-radius:4px;perspective:1600px;transition:margin-top .9s cubic-bezier(.5,0,.2,1)}
+.pl-env.is-open{margin-top:calc(var(--fh) + clamp(40px,5vw,80px))}
+.pl-env-folds{position:absolute;inset:0;pointer-events:none;transition:opacity .5s ease}
+.pl-env-folds svg{display:block;width:100%;height:100%;fill:none;stroke:var(--pl-ink);stroke-opacity:.28;stroke-width:1.5}
+.pl-env.is-open .pl-env-folds{opacity:0}
+.pl-env-count{position:absolute;right:clamp(14px,2vw,30px);bottom:clamp(12px,1.4vw,22px);font:700 clamp(11px,.85vw,14px)/1 "JetBrains Mono","Courier New",monospace;letter-spacing:.2em;opacity:.7;transition:opacity .4s}
+:root:lang(zh-CN) .pl-env-count{font-family:inherit;letter-spacing:.1em}
+.pl-env.is-open .pl-env-count{opacity:0}
+.pl-flap{position:absolute;z-index:3;left:calc(var(--ew) * -1);right:calc(var(--ew) * -1);top:calc(var(--ew) * -1);height:var(--fh);padding:0;border:0;background:none;color:var(--pl-ink);
+  transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,-.25,.25,1.25);cursor:pointer}
+.pl-flap:hover{transform:rotateX(-16deg)}
+.pl-env.is-open .pl-flap{transform:rotateX(180deg)}
+.pl-env.is-open .pl-flap:hover{transform:rotateX(166deg)}
+.pl-flap:focus-visible{outline:none}
+.pl-env.is-open .pl-flap:focus-visible .pl-flap-say{outline:2px solid var(--pl-ink);outline-offset:4px}
+.pl-flap:focus-visible .pl-seal{outline:3px solid var(--pl-ink);outline-offset:4px}
+.pl-flap-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pl-flap-face svg{display:block;width:100%;height:100%;overflow:visible}
+.pl-flap-face.is-front polygon{fill:var(--pl-ink);stroke:var(--pl-ink);stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 8px 6px #1b178a26)}
+.pl-flap-face.is-back{transform:rotateX(180deg)}
+.pl-flap-face.is-back polygon{fill:#eef0ff;stroke:var(--pl-ink);stroke-width:2;stroke-linejoin:round}
+/* the wax seal at the tip, with a little arrow that keeps nodding at you */
+.pl-seal{position:absolute;left:50%;top:100%;display:grid;place-items:center;width:clamp(58px,5.2vw,86px);aspect-ratio:1;translate:-50% -62%;border-radius:50%;
+  background:#fff;border:3px solid var(--pl-ink);box-shadow:0 0 0 5px #fff,0 12px 22px -10px #1b178a99;transition:rotate .5s cubic-bezier(.3,1.6,.5,1)}
+.pl-seal::before{content:'';position:absolute;inset:5px;border:1.5px dashed var(--pl-ink);border-radius:50%;opacity:.55}
+.pl-seal i{font:normal 400 clamp(22px,2vw,32px)/1 Anton,Impact,sans-serif;animation:pl-nod 1.6s ease-in-out infinite}
+@keyframes pl-nod{50%{transform:translateY(4px)}}
+.pl-flap:hover .pl-seal{rotate:-14deg}
+.pl-flap-say{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;font:700 clamp(11px,.85vw,14px)/1 "JetBrains Mono","Courier New",monospace;letter-spacing:.24em}
+:root:lang(zh-CN) .pl-flap-say{font-family:inherit;font-weight:800;letter-spacing:.16em}
+.is-front .pl-flap-say{top:calc(100% + clamp(46px,4.2vw,70px))}
+.is-back .pl-flap-say{top:calc(28% + 2px);color:var(--pl-ink)}
+/* the letter */
+.pl-letter{display:grid;grid-template-rows:0fr;transition:grid-template-rows 1s cubic-bezier(.6,0,.2,1)}
+.pl-env.is-open .pl-letter{grid-template-rows:1fr;transition-delay:.25s}
+.pl-letter-in{min-height:0;overflow:clip}
+.pl-letter-page{padding:clamp(26px,3vw,50px) clamp(16px,2.6vw,46px) clamp(26px,3vw,50px);opacity:0;transform:translateY(-60px);transition:opacity .5s ease,transform 1s var(--pl-ease)}
+.pl-env.is-open .pl-letter-page{opacity:1;transform:none;transition-delay:.45s}
+/* Follows you down the list, so the envelope can be shut from anywhere. */
+.pl-fold{position:sticky;bottom:clamp(16px,3vh,30px);z-index:5;display:flex;align-items:center;gap:.5em;width:max-content;margin:clamp(30px,4vw,60px) 0 0 auto;padding:.85em 1.3em;
+  border:2px solid var(--pl-ink);border-radius:999px;background:var(--pl-ink);color:#fff;box-shadow:0 0 0 4px #fff,0 14px 28px -12px #1b178acc;
+  font:700 clamp(13px,.95vw,15px)/1 "JetBrains Mono","Courier New",monospace;letter-spacing:.16em;text-transform:uppercase;transition:transform .2s,background .2s,color .2s}
+:root:lang(zh-CN) .pl-fold{font-family:inherit;letter-spacing:.1em}
+.pl-fold:hover{transform:translateY(-3px) rotate(-2deg);background:#fff;color:var(--pl-ink)}
+.pl-fold:focus-visible{outline:3px solid var(--pl-ink);outline-offset:4px}
+.pl-letter-page>.pl-chips{margin-bottom:clamp(4px,1vw,14px)}
 
 /* ── the shelves ── */
 .pl-shelf{margin-top:clamp(36px,4.5vw,72px)}
@@ -88,8 +141,9 @@
 :root:lang(zh-CN) .pl-stamp{font:900 clamp(15px,1.1vw,19px)/1 "PingFang SC","Noto Sans SC",sans-serif}
 .pl-row.is-in .pl-stamp{transform:rotate(var(--r));opacity:.92}
 
+@media(max-width:560px){.pl-env-count{display:none}}
 @media(max-width:860px){
-  .pl-head{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "stickers" "lead" "most" "chips"}
+  .pl-head{grid-template-columns:1fr;grid-template-areas:"eyebrow" "title" "stickers" "lead" "most"}
   .pl-title{font-size:clamp(96px,30vw,220px)}
   .pl-line+.pl-line{margin-left:0;text-align:right}
   .pl-stickers{grid-area:stickers;position:relative;right:auto;top:auto;flex-direction:row;flex-wrap:wrap;align-items:center;margin-top:-10px}
@@ -99,5 +153,6 @@
   .pl-bar{width:calc(var(--w) * .5)}
 }
 @media(prefers-reduced-motion:reduce){
-  .pl-ghost,.pl-ch,.pl-sticker,.pl-eyebrow,.pl-most,.pl-lead,.pl-chips,.pl-shelf-title,.pl-row,.pl-bar,.pl-meter::after,.pl-stamp{transition:none!important}
+  .pl-seal i{animation:none}
+  .pl-ghost,.pl-ch,.pl-sticker,.pl-eyebrow,.pl-most,.pl-lead,.pl-env,.pl-flap,.pl-letter,.pl-letter-page,.pl-shelf-title,.pl-row,.pl-bar,.pl-meter::after,.pl-stamp{transition:none!important}
 }

@@ -116,7 +116,7 @@ export function initPlayLog(section){
   const doc=section.ownerDocument,host=section.querySelector('[data-playlog]');
   if(!host)return;
   const win=doc.defaultView,reduce=win.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  let shelf='all',observer=null;
+  let shelf='all',observer=null,open=false;
   const el=(tag,cls,text)=>{const n=doc.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   const L=pair=>tr(pair[0],pair[1],doc);
   const counted=games.filter(x=>typeof x.hours==='number');
@@ -197,9 +197,38 @@ export function initPlayLog(section){
       });
       chips.append(b);
     }
-    head.append(eyebrow,title,stickers,most,lead,chips);
+    head.append(eyebrow,title,stickers,most,lead);
     host.append(head);
     watch(head);
+    // The log itself is sealed in an envelope under the poster: a cobalt flap with a wax seal. Clicking the flap
+    // folds it up and lets the letter (filters + shelves) slide out; the flap, or the tab that follows you down the
+    // list, folds it closed again.
+    const env=el('div','pl-env'+(open?' is-open':''));
+    const flap=el('button','pl-flap');flap.type='button';flap.setAttribute('aria-controls','pl-letter');
+    const NS='http://www.w3.org/2000/svg';
+    const face=(cls,points)=>{const f=el('span','pl-flap-face '+cls);const svg=doc.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 100 40');
+      svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');const poly=doc.createElementNS(NS,'polygon');poly.setAttribute('points',points);
+      poly.setAttribute('vector-effect','non-scaling-stroke');svg.append(poly);f.append(svg);return f;};
+    const front=face('is-front','0,0 100,0 50,40'),back=face('is-back','0,40 100,40 50,0');
+    const seal=el('span','pl-seal');seal.append(el('i','','▼'));
+    front.append(seal,el('span','pl-flap-say',tr('OPEN THE LOG','拆开看看',doc)));
+    back.append(el('span','pl-flap-say',tr('▲ FOLD IT BACK','▲ 收起来',doc)));
+    flap.append(front,back);
+    const folds=el('span','pl-env-folds');folds.setAttribute('aria-hidden','true');
+    const fsvg=doc.createElementNS(NS,'svg');fsvg.setAttribute('viewBox','0 0 100 100');fsvg.setAttribute('preserveAspectRatio','none');
+    for(const pts of ['0,100 50,38','100,100 50,38']){const l=doc.createElementNS(NS,'polyline');l.setAttribute('points',pts);l.setAttribute('vector-effect','non-scaling-stroke');fsvg.append(l);}
+    folds.append(fsvg);
+    const count=el('span','pl-env-count',games.length+tr(' GAMES INSIDE',' 款游戏在里面',doc));
+    const letter=el('div','pl-letter');letter.id='pl-letter';
+    const inner=el('div','pl-letter-in'),page=el('div','pl-letter-page');
+    const fold=el('button','pl-fold',tr('▲ Fold it back','▲ 收起',doc));fold.type='button';fold.setAttribute('aria-controls','pl-letter');
+    const sync=()=>{env.classList.toggle('is-open',open);flap.setAttribute('aria-expanded',String(open));fold.setAttribute('aria-expanded',String(open));
+      flap.setAttribute('aria-label',open?tr('Fold the play log away','收起游玩记录',doc):tr('Open the play log','展开游玩记录',doc));letter.inert=!open;};
+    flap.addEventListener('click',()=>{open=!open;sync();});
+    fold.addEventListener('click',()=>{open=false;sync();
+      const top=env.getBoundingClientRect().top;if(top<0)win.scrollTo({top:win.scrollY+top-win.innerHeight*.3,behavior:reduce?'auto':'smooth'});flap.focus({preventScroll:true});});
+    page.append(chips);inner.append(page);letter.append(inner);
+    env.append(folds,count,flap,letter);host.append(env);
     const shelves=el('div','pl-shelves');
     for(const key of ORDER){
       const list=games.filter(x=>x.s===key);
@@ -210,7 +239,7 @@ export function initPlayLog(section){
       group.append(h,ol);shelves.append(group);
       watch(h);ol.querySelectorAll('.pl-row').forEach(watch);
     }
-    host.append(shelves);
+    page.append(shelves,fold);sync();
     if(reduce||!observer)host.querySelectorAll('[data-count]').forEach(countUp);
   }
   render();

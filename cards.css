@@ -53,8 +53,8 @@
 .inspect-image{border:0}
 .inspect-trim{border-bottom:1px solid #18342359}
 .inspect-footer{border-top:1px solid #18342359}
-/* Match the pack controls so keyboard focus stays visible on the pale paper. */
-.game-card:focus-visible{outline:3px solid #35685c;outline-offset:3px}
+/* A light focus ring stays visible on the dark felt. */
+.game-card:focus-visible{outline:3px solid #fffdf3;outline-offset:3px}
 
 /* ── internship page: Chinese names of the company and project, in brackets (English page only) ── */
 .rt-zh{display:inline-block;margin-left:.18em;font:600 .4em/1.2 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
@@ -167,11 +167,11 @@ dialog .card-inspect{--inspect-accent:#b1d8d0!important}
    (brightest along the axis, where it crosses the most haze) runs down onto the pack and fades out over the top
    half of the foil, as if stopped by it; the foil is lit from the top and falls off toward the bottom; and the
    light that misses the pack lands on the floor beneath it, where the pack's shadow sits. ── */
-.pack-spot{left:calc(var(--px) - var(--pw) * .66);top:0;width:calc(var(--pw) * 1.32);height:var(--sh2,var(--py));
+.pack-spot{left:calc(var(--px) - var(--pw) * .66);top:calc(var(--lift,0px) * -1);width:calc(var(--pw) * 1.32);height:var(--sh2,var(--py));
   rotate:3deg;transform-origin:50% 100%;translate:none;z-index:3;background:none;clip-path:none;filter:none;mix-blend-mode:screen;
-  -webkit-mask-image:linear-gradient(#0000 0,#000 16%,#000 calc(var(--fade,70) * 1%),#0000 100%);mask-image:linear-gradient(#0000 0,#000 16%,#000 calc(var(--fade,70) * 1%),#0000 100%)}
+  -webkit-mask-image:linear-gradient(#000 0,#000 calc(var(--fade,70) * 1%),#0000 100%);mask-image:linear-gradient(#000 0,#000 calc(var(--fade,70) * 1%),#0000 100%)}
 .pack-spot>b{position:absolute;pointer-events:none}
-.ps-beam{inset:0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
+.ps-beam{inset:0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);
   background:linear-gradient(90deg,#fff3d600 0,#fff3d60f 10%,#fff4d82e 32%,#fff7e44d 50%,#fff4d82e 68%,#fff3d60f 90%,#fff3d600 100%)}
 .ps-beam::after{content:'';position:absolute;inset:0;opacity:.75;
   background:radial-gradient(1.2px 1.2px at 20% 30%,#fff 50%,#0000),radial-gradient(1px 1px at 70% 60%,#fff 50%,#0000),radial-gradient(1.6px 1.6px at 45% 80%,#fffbe9 50%,#0000),
@@ -187,3 +187,31 @@ dialog .card-inspect{--inspect-accent:#b1d8d0!important}
 /* The floor beneath the pack, lit where the cone lands. */
 .pack-spot-floor{position:absolute;left:var(--fx);top:var(--fy);width:calc(var(--fw) * 2.1);height:calc(var(--fw) * .55);translate:-50% -50%;opacity:0;pointer-events:none;
   border-radius:50%;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff6de99 0,#fff3d666 50%,#fff1cf26 80%,#fff1cf00 100%)}
+
+/* ── the card table ──
+   The pack sits on a felt table: green baize with a fine fibre grain, a dark leather rail, and a gold line printed
+   just inside it. Everything follows the stage's scrolling transform. The foreground has its own local
+   perspective so the felt always sits behind the inclined pouch and the flying cards. */
+/* Keep the captions over the light paper and above the raised rail. */
+.pack-section .section-head{padding-inline:clamp(48px,14vw,240px)}
+@media(min-width:761px){.pack-section .section-head{translate:0 calc(-1 * clamp(48px,7svh,76px))}}
+.pack-stage{isolation:isolate}
+.pack-scene-content{isolation:isolate;perspective:1100px;z-index:1}
+.pack-tray-controls{z-index:2}
+.pack-table{--rail:clamp(12px,1.25vw,20px);--gap:clamp(14px,1.6vw,26px);position:absolute;inset:0;pointer-events:none;transition:opacity .9s ease}
+.pack-table::before{content:'';position:absolute;inset:clamp(-34px,-2.4vw,-14px) clamp(-58px,-4vw,-14px) clamp(-38px,-2.6vw,-16px);
+  border:var(--rail) solid transparent;border-radius:clamp(56px,7vw,130px);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E") padding-box,
+    radial-gradient(ellipse 62% 70% at 34% 46%,#2f7a5f 0%,#22624c 38%,#174a3a 72%,#0f3529 100%) padding-box,
+    linear-gradient(#5a3a28,#3b2418 18%,#2a180f 62%,#1c0f09) border-box;
+  background-blend-mode:soft-light,normal,normal;
+  box-shadow:inset 0 0 0 1.5px #0b2a20,inset 0 18px 40px -18px #0009,inset 0 0 90px 10px #0a261d99,0 34px 60px -28px #1a120c99,0 0 0 1px #140a06}
+.pack-table-line{position:absolute;inset:calc(clamp(-34px,-2.4vw,-14px) + var(--rail) + var(--gap)) calc(clamp(-58px,-4vw,-14px) + var(--rail) + var(--gap)) calc(clamp(-38px,-2.6vw,-16px) + var(--rail) + var(--gap));
+  border:1.5px solid #d8c27a5c;border-radius:clamp(40px,5.4vw,104px)}
+.pack-table-print{position:absolute;left:50%;bottom:calc(clamp(-38px,-2.6vw,-16px) + var(--rail) + var(--gap) * .5);translate:-50% 50%;white-space:nowrap;
+  color:#d8c27a;opacity:.5;font:700 clamp(9px,.72vw,11px)/1 "JetBrains Mono","Courier New",monospace;letter-spacing:.34em}
+.pack-section:is([data-assembly=waiting],[data-assembly=intro],[data-assembly=typed]) .pack-table{opacity:0}
+.pack-section .pack-ground-shadow{background:#03120cb3}
+.pack-section .pack-focus-hint{color:#efe6c6;opacity:.85}
+@media(max-width:600px){.pack-table-print{display:none}}
