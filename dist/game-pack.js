@@ -1,7 +1,8 @@
 import {bindCardInspector} from './game-card-inspect.js?v=120';
 import {tr,onLanguageChange} from './site-language.js';
 import {localizedProject} from './project-language.js?v=121';
-import {createPackMotion,bindPackHover} from './game-pack-motion.js?v=121';
+import {createPackMotion,bindPackHover} from './game-pack-motion.js?v=122';
+import {mountPackTable} from './pack-table.js?v=1';
 
 export function bindPackScrollOpen({trigger,open,isOpen,canScrollOpen}){
   const doc=trigger.ownerDocument,view=doc.defaultView,now=()=>view.performance.now();
@@ -52,6 +53,7 @@ export function bindPackScrollOpen({trigger,open,isOpen,canScrollOpen}){
 
 export function createGamePack({trigger,stage,dialog,clips,onDetailChange=()=>{},reduced=false,motionFactory=createPackMotion,canScrollOpen=()=>false}){
   const doc=stage.ownerDocument,deck=stage.querySelector('.pack-deck'),closePack=stage.querySelector('#close-pack');
+  mountPackTable(stage);
   const t=(en,zh)=>tr(en,zh,doc),localized=project=>localizedProject(project,doc.documentElement?.lang||'en');
   const video=dialog.querySelector('#card-detail-video'),detailTitle=dialog.querySelector('#card-detail-title');
   const status=dialog.querySelector('#card-detail-status'),hint=stage.querySelector('.pack-focus-hint'),closeDetailButton=dialog.querySelector('#close-work');

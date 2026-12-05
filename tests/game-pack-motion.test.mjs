@@ -137,6 +137,9 @@ test('real cards hand off in the current scene plane, keep their parents and end
     assert.equal(floor.className,'pack-spot-floor');assert.equal(spot.className,'pack-spot');
     assert(pool&&spot.querySelector('.ps-beam'));
     assert.equal(spot.style['--px'],'950px');assert.equal(spot.style['--py'],'224px');
+    const lift=parseFloat(spot.style['--lift']),beamHeight=parseFloat(spot.style['--sh2']);
+    assert(lift>50,'the lamp begins above the viewport after perspective scaling');
+    assert.equal(beamHeight-lift,235,'the extended beam still ends on the foil');
     assert.equal(floor.style['--fx'],'950px');assert.equal(floor.style['--fy'],'280px');
     assert(scene.rig.querySelector('.pack-burst'));assert(scene.rig.querySelector('.pack-glint'));
     scene.project(({x,y})=>{const z=1+x*.0003+y*.0006;return {x:45+(x*.86+y*.13)/z,y:-240+(y*.78-x*.05)/z};});
